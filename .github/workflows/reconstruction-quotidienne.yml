@@ -1,6 +1,7 @@
 # Reconstruit le site chaque nuit pour que les événements passés basculent dans les archives.
 # Prérequis : créer un « Build hook » dans Netlify (Site configuration > Build & deploy > Build hooks)
 # et l'enregistrer dans GitHub (Settings > Secrets and variables > Actions) sous le nom NETLIFY_BUILD_HOOK.
+# Tant que ce secret n'existe pas, la tâche ne fait rien (et n'échoue pas).
 name: Reconstruction quotidienne
 on:
   schedule:
@@ -11,4 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Déclencher le build Netlify
-        run: curl -fsS -X POST -d '{}' "${{ secrets.NETLIFY_BUILD_HOOK }}"
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Secret NETLIFY_BUILD_HOOK absent : rien à faire."
+            exit 0
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK"
