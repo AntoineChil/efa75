@@ -42,7 +42,7 @@ Les images et PDF ne sont pas dans l'export XML : copiez le dossier `wp-content/
 1. Créer un dépôt GitHub (privé ou public) et y pousser ce dossier.
 2. Remplacer `COMPTE-GITHUB/efa75` par le nom du dépôt dans `public/admin/config.yml`.
 3. Netlify : *Add new site > Import from GitHub*, choisir le dépôt (les réglages de build sont lus dans `netlify.toml`).
-4. Connexion au CMS : dans GitHub, *Settings > Developer settings > OAuth Apps*, créer une application avec l'URL de rappel `https://api.netlify.com/auth/done` ; puis dans Netlify, *Site configuration > Access & security > OAuth*, ajouter le fournisseur GitHub avec l'ID et le secret.
+4. Connexion au CMS : sur https://github.com/settings/applications/new, créer une OAuth App avec l'URL de rappel `https://api.netlify.com/auth/done` ; puis dans Netlify, *Project configuration > Security > OAuth > Install Provider > GitHub*, saisir le Client ID et le Client Secret. Ne pas définir `base_url` dans `public/admin/config.yml`.
 5. Inviter chaque bénévole comme collaborateur du dépôt GitHub.
 6. Reconstruction quotidienne (archives automatiques des événements passés) : créer un *Build hook* Netlify et l'enregistrer comme secret GitHub `NETLIFY_BUILD_HOOK` (voir `.github/workflows/reconstruction-quotidienne.yml`).
 7. Vérifier le site sur l'adresse `*.netlify.app`, puis chez Gandi faire pointer le domaine `efa75.org` vers Netlify (*Domain management* dans Netlify indique les enregistrements DNS).
