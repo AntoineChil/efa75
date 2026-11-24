@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fmtDate } from '../../site';
+
+export async function getStaticPaths() {
+  return (await getCollection('actualites')).map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+const d = article.data;
+---
+
+<Base titre={d.titre} description={d.resume} image={d.image}>
+  <article class="etroit">
+    <header class="page-tete">
+      <p class="fil"><a href="/actualites/">Actualités</a>{d.categories[0] && <> › {d.categories[0]}</>}</p>
+      <h1>{d.titre}</h1>
+      {!d.dateIncertaine && <p class="meta">Publié le <time datetime={d.date}>{fmtDate(d.date)}</time></p>}
+    </header>
+    {d.image && <img src={d.image} alt="" class="bandeau" />}
+    <div class="prose"><Content /></div>
+    <p class="retour"><a href="/actualites/">← Toutes les actualités</a></p>
+  </article>
+</Base>
+
+<style>
+  .retour { margin: 3rem 0 4rem; }
+</style>

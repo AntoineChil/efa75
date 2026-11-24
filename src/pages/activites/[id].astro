@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('activites')).map((activite) => ({ params: { id: activite.id }, props: { activite } }));
+}
+const { activite } = Astro.props;
+const { Content } = await render(activite);
+const d = activite.data;
+---
+
+<Base titre={d.titre} description={d.resume} image={d.image}>
+  <article class="etroit">
+    <header class="page-tete">
+      <p class="fil"><a href="/activites/">Activités</a></p>
+      <h1>{d.titre}</h1>
+      {d.resume && <p class="chapo">{d.resume}</p>}
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="retour"><a href="/activites/">← Toutes nos activités</a> · <a href="/agenda/">Voir l'agenda</a></p>
+  </article>
+</Base>
+
+<style>
+  .retour { margin: 3rem 0 4rem; }
+</style>

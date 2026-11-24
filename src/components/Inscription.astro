@@ -1,0 +1,31 @@
+---
+// Bloc d'inscription d'un événement : Google Form (gratuit) ou HelloAsso (payant)
+import { site } from '../site';
+interface Props { type: 'aucune' | 'gratuite' | 'payante'; lien?: string; passe: boolean }
+const { type, lien, passe } = Astro.props;
+---
+
+{
+  passe ? (
+    <div class="insc insc-passe">Cet événement est terminé. <a href="/agenda/">Voir les prochaines rencontres</a></div>
+  ) : type !== 'aucune' && lien ? (
+    <div class="insc">
+      <p>{type === 'payante' ? 'Participation payante – réservation sécurisée sur HelloAsso.' : 'Gratuit – inscription recommandée pour nous aider à organiser la rencontre.'}</p>
+      <a class="bouton" href={lien} target="_blank" rel="noopener">
+        {type === 'payante' ? 'Réserver ma place' : "Je m'inscris"}
+        <span class="visuellement-cache">(nouvel onglet)</span>
+      </a>
+    </div>
+  ) : (
+    <div class="insc">
+      <p>Pour toute question sur cette rencontre, écrivez-nous.</p>
+      <a class="bouton secondaire" href={`mailto:${site.emailInfos}`}>Nous écrire</a>
+    </div>
+  )
+}
+
+<style>
+  .insc { background: var(--blanc); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 1.25rem 1.35rem; border-top: 4px solid var(--primaire); }
+  .insc p { margin: 0 0 0.9rem; }
+  .insc-passe { border-top-color: var(--gris); color: var(--gris); }
+</style>

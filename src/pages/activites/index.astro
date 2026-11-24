@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import ActiviteCard from '../../components/ActiviteCard.astro';
+import { activites } from '../../lib/contenu';
+
+const liste = await activites();
+---
+
+<Base titre="Nos activités" description="Réunions de témoignages, groupes de parole, formations et rencontres proposés par EFA 75.">
+  <div class="conteneur">
+    <header class="page-tete">
+      <p class="surtitre">Activités</p>
+      <h1>Nos activités</h1>
+      <p class="chapo">Tout au long de l'année, EFA 75 accompagne les candidats à l'adoption, les parents adoptifs et les personnes adoptées. Les dates précises de chaque rencontre sont dans l'<a href="/agenda/">agenda</a>.</p>
+    </header>
+
+    <div class="activites">{liste.map((a) => <ActiviteCard activite={a} niveau="h2" />)}</div>
+  </div>
+</Base>
+
+<style>
+  .activites { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); padding-bottom: 4rem; }
+</style>

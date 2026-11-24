@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Inscription from '../../components/Inscription.astro';
+import { getLieu, fmtDate, fmtHeure, todayIso } from '../../site';
+
+export async function getStaticPaths() {
+  return (await getCollection('evenements')).map((ev) => ({ params: { id: ev.id }, props: { ev } }));
+}
+const { ev } = Astro.props;
+const { Content } = await render(ev);
+const d = ev.data;
+const lieu = getLieu(d.lieu);
+const passe = (d.dateFin ?? d.date) < todayIso();
+const adresse = lieu ? [lieu.adresse, [lieu.codePostal, lieu.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ') : '';
+const carte = lieu
+  ? lieu.lat && lieu.lng
+    ? `https://www.openstreetmap.org/?mlat=${lieu.lat}&mlon=${lieu.lng}#map=17/${lieu.lat}/${lieu.lng}`
+    : `https://www.openstreetmap.org/search?query=${encodeURIComponent(adresse || lieu.nom)}`
+  : '';
+---
+
+<Base titre={d.titre} image={d.image}>
+  <div class="conteneur">
+    <header class="page-tete">
+      <p class="fil"><a href="/agenda/">Agenda</a> › {d.categorie ?? 'Rencontre'}</p>
+      <h1>{d.titre}</h1>
+    </header>
+    <div class="ev-mise-en-page">
+      <div class="prose">
+        {d.image && <img src={d.image} alt="" class="bandeau" />}
+        <Content />
+      </div>
+      <aside class="ev-infos">
+        <dl>
+          <dt>Date</dt>
+          <dd>
+            {fmtDate(d.date)}
+            {d.dateFin && <> au {fmtDate(d.dateFin)}</>}
+          </dd>
+          {
+            d.heureDebut && (
+              <>
+                <dt>Horaire</dt>
+                <dd>{fmtHeure(d.heureDebut)}{d.heureFin && <> – {fmtHeure(d.heureFin)}</>}</dd>
+              </>
+            )
+          }
+          {
+            lieu && (
+              <>
+                <dt>Lieu</dt>
+                <dd>
+                  <strong>{lieu.nom}</strong>
+                  {adresse && <><br />{adresse}</>}
+                  <br />
+                  <a href={carte} target="_blank" rel="noopener">Voir sur la carte</a>
+                </dd>
+              </>
+            )
+          }
+        </dl>
+        <Inscription type={d.inscription} lien={d.lienInscription} passe={passe} />
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .ev-mise-en-page { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); gap: 2.5rem; align-items: start; padding-bottom: 4rem; }
+  .ev-infos { position: sticky; top: 9rem; display: grid; gap: 1.25rem; }
+  dl { margin: 0; background: var(--sable); border-radius: var(--rayon); padding: 1.25rem 1.35rem; }
+  dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--primaire); }
+  dd { margin: 0.15rem 0 1rem; }
+  dd:last-child { margin-bottom: 0; }
+  dd::first-letter { text-transform: uppercase; }
+  @media (max-width: 860px) {
+    .ev-mise-en-page { grid-template-columns: 1fr; }
+    .ev-infos { position: static; order: -1; }
+  }
+</style>

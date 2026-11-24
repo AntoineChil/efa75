@@ -1,0 +1,43 @@
+{
+  "lieux": [
+    {
+      "id": "foyer-de-cachan-2",
+      "nom": "Foyer de Cachan",
+      "adresse": "36, avenue du Président Wilson",
+      "codePostal": "",
+      "ville": "Cachan",
+      "lat": 48.793575,
+      "lng": 2.3258230999999796
+    },
+    {
+      "id": "fiap",
+      "nom": "FIAP",
+      "adresse": "30 rue Cabanis",
+      "codePostal": "",
+      "ville": "Paris"
+    },
+    {
+      "id": "ecole-notre-dame-de-la-croix",
+      "nom": "École Notre-Dame de la Croix",
+      "adresse": "13 rue du Retrait",
+      "codePostal": "",
+      "ville": "Paris"
+    },
+    {
+      "id": "centre-culturel-georges-pompidou",
+      "nom": "Centre Culturel Georges Pompidou",
+      "adresse": "142 rue de Fontenay",
+      "codePostal": "94300",
+      "ville": "VINCENNES"
+    },
+    {
+      "id": "cinema-le-brady",
+      "nom": "Cinema Le Brady",
+      "adresse": "39 Bd de Strasbourg",
+      "codePostal": "75010",
+      "ville": "Paris",
+      "lat": 48.856614,
+      "lng": 2.3522219000000177
+    }
+  ]
+}

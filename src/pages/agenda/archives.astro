@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import { evenements, parAnnee } from '../../lib/contenu';
+
+const { passes } = await evenements();
+const annees = parAnnee(passes);
+---
+
+<Base titre="Archives de l'agenda">
+  <div class="conteneur">
+    <header class="page-tete">
+      <p class="fil"><a href="/agenda/">Agenda</a> › Archives</p>
+      <h1>Les rencontres passées</h1>
+      <p class="chapo">{passes.length} rencontres organisées par EFA 75.</p>
+    </header>
+    <nav class="annees" aria-label="Années">{annees.map(([a]) => <a href={`#annee-${a}`}>{a}</a>)}</nav>
+    {
+      annees.map(([a, liste]) => (
+        <section class="annee" id={`annee-${a}`}>
+          <h2>{a}</h2>
+          <div class="grille">{liste.map((ev) => <EventCard ev={ev} passe />)}</div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .annees { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+  .annee { margin-bottom: 2.5rem; scroll-margin-top: 9rem; }
+</style>

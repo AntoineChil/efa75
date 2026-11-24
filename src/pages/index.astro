@@ -1,0 +1,189 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NewsCard from '../components/NewsCard.astro';
+import ActiviteCard from '../components/ActiviteCard.astro';
+import { actualites, activites } from '../lib/contenu';
+import { site } from '../site';
+
+const accueil = await getEntry('pages', 'accueil');
+const { Content } = accueil ? await render(accueil) : { Content: null };
+const actus = (await actualites()).slice(0, 3);
+const toutesActivites = await activites();
+const activitesAccueil = toutesActivites.slice(0, 4); // les premières selon l'ordre choisi dans /admin
+
+const parcours = [
+  { titre: 'Vous souhaitez adopter', texte: "Réunions d'information, témoignages de familles, préparation à la parentalité adoptive : nous vous accompagnons pendant toute la procédure.", lien: '/adoption/', cta: "S'informer" },
+  { titre: 'Vous êtes parents adoptifs', texte: "Groupes de parole, rencontres familiales, échanges avec d'autres familles : pour ne pas rester seuls face aux questions de la parentalité adoptive.", lien: '/activites/', cta: 'Découvrir nos activités' },
+  { titre: 'Vous êtes adopté·e', texte: "Témoignages, recherche des origines, ressources : l'association et la fédération EFA sont aussi un lieu d'écoute pour les personnes adoptées.", lien: '/liens-utiles/#les-associations-denfants-adoptés', cta: "Les associations d'adoptés" },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="conteneur hero-in">
+      <div>
+        <h1>{site.nomComplet}</h1>
+        <p class="surtitre">Ensemble sur le chemin de l'adoption</p>
+        <p class="hero-texte">
+          Depuis plus de 70 ans, le mouvement EFA réunit des parents adoptifs, des personnes adoptées et des futurs parents. À Paris, nos bénévoles vous écoutent, vous informent et organisent des rencontres tout au long de l'année.
+        </p>
+        <div class="hero-actions">
+          <a class="bouton" href="/activites/">Nos prochaines activités</a>
+          <a class="bouton secondaire" href="/adherer/">Adhérer à EFA 75</a>
+        </div>
+      </div>
+      <div class="hero-illu">
+        <!-- Photo d'en-tête de l'ancienne page d'accueil -->
+        <img
+          src="/images/famille-paris-aquarelle-1600.jpg"
+          srcset="/images/famille-paris-aquarelle-900.jpg 900w, /images/famille-paris-aquarelle-1600.jpg 1600w"
+          sizes="(max-width: 760px) 100vw, 40rem"
+          alt="Aquarelle : une famille, parents et enfants enlacés, regarde Paris et la tour Eiffel au bout d'un chemin jaune"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  {
+    Content && (
+      <section class="section section-presentation">
+        <div class="conteneur">
+          <div class="presentation">
+            <div>
+              <p class="surtitre">Qui sommes-nous</p>
+              <h2>{accueil!.data.titre}</h2>
+              {accueil!.data.description && <p class="presentation-intro">{accueil!.data.description}</p>}
+            </div>
+            {
+              accueil!.data.chiffres.length > 0 && (
+                <ul class="chiffres">
+                  {accueil!.data.chiffres.map((c) => (
+                    <li><strong>{c.valeur}</strong><span>{c.libelle}</span></li>
+                  ))}
+                </ul>
+              )
+            }
+          </div>
+          <details class="lire-suite">
+            <summary>Lire la suite</summary>
+            <div class="prose">
+              <Content />
+              <p><a href="/association/">En savoir plus sur l'association →</a></p>
+            </div>
+          </details>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    activitesAccueil.length > 0 && (
+      <section class="section sable">
+        <div class="conteneur">
+          <div class="section-tete">
+            <div>
+              <p class="surtitre">Activités</p>
+              <h2>Nos prochaines activités</h2>
+            </div>
+            <a href="/activites/">Toutes nos activités →</a>
+          </div>
+          <div class="grille grille-activites">{activitesAccueil.map((a) => <ActiviteCard activite={a} />)}</div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Pour qui ?</p>
+      <h2>EFA 75 vous accompagne</h2>
+      <div class="grille parcours">
+        {
+          parcours.map((p) => (
+            <article class="carte">
+              <div class="carte-corps">
+                <h3><a href={p.lien}>{p.titre}</a></h3>
+                <p>{p.texte}</p>
+                <span class="parcours-cta">{p.cta} →</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section sable">
+    <div class="conteneur">
+      <div class="section-tete">
+        <div>
+          <p class="surtitre">Actualités</p>
+          <h2>Les dernières nouvelles</h2>
+        </div>
+        <a href="/actualites/">Toutes les actualités →</a>
+      </div>
+      <div class="grille">{actus.map((a) => <NewsCard article={a} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="appel">
+        <div>
+          <h2>Rejoignez les familles d'EFA 75</h2>
+          <p>Votre adhésion vous donne accès à nos rencontres, à la ligne d'écoute nationale et renforce la voix des familles adoptives auprès des institutions.</p>
+        </div>
+        <div class="appel-actions">
+          <a class="bouton" href={site.lienAdhesion} target="_blank" rel="noopener">Première adhésion</a>
+          <a class="bouton clair" href={site.lienReadhesion} target="_blank" rel="noopener">Ré-adhésion</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: linear-gradient(180deg, var(--blanc), var(--creme)); }
+  .hero-in { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.5rem; align-items: center; padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 2.5vw, 1.75rem); }
+  .section-presentation { padding-top: clamp(1rem, 2.5vw, 1.75rem); }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+  .hero-texte { font-size: 1.15rem; color: var(--gris); max-width: 36rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  /* Aquarelle affichée en entier : ses bords peints servent de cadre */
+  .hero-illu img { width: 100%; height: auto; display: block; border-radius: var(--rayon); }
+  @media (max-width: 760px) {
+    .hero-in { grid-template-columns: 1fr; }
+    .hero-illu { order: -1; }
+  }
+  .grille-activites { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
+  .parcours p { margin: 0.4rem 0 1rem; color: var(--gris); }
+  .parcours-cta { font-weight: 600; color: var(--primaire); }
+  .presentation { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: center; }
+  .presentation h2 { margin-top: 0; }
+  .presentation-intro { font-size: 1.1rem; color: var(--gris); max-width: 38rem; margin: 0; }
+  .chiffres { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .chiffres li { background: var(--sable); border-radius: var(--rayon); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.15rem; }
+  .chiffres strong { font-family: var(--serif); font-size: 2rem; line-height: 1.1; color: var(--primaire); }
+  .chiffres span { font-size: 0.92rem; color: var(--encre); line-height: 1.35; }
+  .lire-suite { margin-top: 1.75rem; }
+  .lire-suite summary {
+    display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; font-weight: 600; color: var(--bleu);
+    list-style: none; padding: 0.4rem 0;
+  }
+  .lire-suite summary::-webkit-details-marker { display: none; }
+  .lire-suite summary::after { content: '▾'; transition: transform 0.15s; }
+  .lire-suite[open] summary::after { transform: rotate(180deg); }
+  .lire-suite[open] summary { margin-bottom: 0.75rem; }
+  @media (max-width: 760px) { .presentation { grid-template-columns: 1fr; gap: 1.5rem; } }
+  .appel {
+    background: var(--jaune); color: var(--bleu-fonce); border-radius: calc(var(--rayon) * 1.5); padding: clamp(1.75rem, 5vw, 3rem);
+    display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;
+  }
+  .appel h2 { color: var(--bleu-fonce); margin: 0 0 0.5rem; }
+  .appel p { margin: 0; max-width: 38rem; }
+  .appel-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+</style>

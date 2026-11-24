@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import { evenements } from '../../lib/contenu';
+
+const { aVenir, passes } = await evenements();
+const categories = [...new Set(aVenir.map((e) => e.data.categorie).filter(Boolean))] as string[];
+---
+
+<Base titre="Agenda des rencontres" description="Réunions d'information, témoignages, groupes de parole et rencontres familiales organisés par EFA 75 à Paris.">
+  <div class="conteneur">
+    <header class="page-tete">
+      <p class="surtitre">Agenda</p>
+      <h1>Nos prochaines rencontres</h1>
+      <p class="chapo">Réunions d'information pour les postulants, soirées témoignages, groupes de parole et moments festifs en famille : retrouvez tous les rendez-vous d'EFA 75.</p>
+    </header>
+
+    {
+      categories.length > 1 && (
+        <div class="filtres" role="group" aria-label="Filtrer par type de rencontre">
+          <button class="filtre" aria-pressed="true" data-cat="">Toutes</button>
+          {categories.map((c) => <button class="filtre" aria-pressed="false" data-cat={c}>{c}</button>)}
+        </div>
+      )
+    }
+
+    <div class="grille liste-a-venir">
+      {aVenir.map((ev) => <div data-fin={ev.data.dateFin ?? ev.data.date} data-cat={ev.data.categorie ?? ''}><EventCard ev={ev} /></div>)}
+    </div>
+    <p class="vide" hidden={aVenir.length > 0}>Aucune rencontre n'est programmée pour le moment : revenez bientôt !</p>
+
+    <section class="section">
+      <h2>Rencontres passées</h2>
+      <p>Retrouvez les {passes.length} rencontres déjà organisées par l'association. <a href="/agenda/archives/">Consulter les archives →</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { masquerPasses } from '../../lib/masquer-passes';
+  masquerPasses();
+  const boutons = document.querySelectorAll<HTMLButtonElement>('.filtre');
+  boutons.forEach((b) =>
+    b.addEventListener('click', () => {
+      boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      masquerPasses();
+      const cat = b.dataset.cat;
+      document.querySelectorAll<HTMLElement>('.liste-a-venir [data-cat]').forEach((el) => {
+        if (cat && el.dataset.cat !== cat) el.hidden = true;
+      });
+    }),
+  );
+</script>
+
+<style>
+  .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .filtre { font: inherit; font-size: 0.92rem; padding: 0.45rem 1rem; border-radius: 999px; border: 1.5px solid var(--sable-fonce); background: var(--blanc); cursor: pointer; color: var(--encre); }
+  .filtre[aria-pressed='true'] { background: var(--bleu); border-color: var(--bleu); color: var(--blanc); }
+  .vide { color: var(--gris); }
+</style>

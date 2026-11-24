@@ -1,0 +1,51 @@
+---
+import { site } from '../site';
+const annee = new Date().getFullYear();
+---
+
+<footer class="pied">
+  <div class="conteneur pied-grille">
+    <div>
+      <img class="pied-logo" src="/images/logo-efa75.png" alt={site.nomComplet} width="150" height="138" loading="lazy" />
+      <p>{site.nomComplet}<br />Association départementale membre de la fédération <a href={site.lienFederation}>Enfance & Familles d'Adoption</a>.</p>
+    </div>
+    <div>
+      <h2>Nous joindre</h2>
+      <p>
+        <small>Nos activités</small><br />
+        <a href={`mailto:${site.emailInfos}`}>{site.emailInfos}</a>
+      </p>
+      <p>
+        <small>Questions sur l'adoption</small><br />
+        <a href={`mailto:${site.emailPermanence}`}>{site.emailPermanence}</a>
+      </p>
+      <p><a href={site.lienFacebook} target="_blank" rel="noopener">Suivez-nous sur Facebook</a></p>
+    </div>
+    <div>
+      <h2>Raccourcis</h2>
+      <ul>
+        <li><a href="/activites/">Nos activités</a></li>
+        <li><a href="/agenda/">Prochaines rencontres</a></li>
+        <li><a href="/adherer/">Adhérer ou ré-adhérer</a></li>
+        <li><a href="/adoption/">S'informer sur l'adoption</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied-bas">
+    <p>© {annee} {site.nom} · Association loi 1901 · <a href="/mentions-legales/">Mentions légales</a></p>
+  </div>
+</footer>
+
+<style>
+  .pied { background: var(--bleu-fonce); color: #dfe5f2; margin-top: 0; font-size: 0.95rem; }
+  .pied a { color: var(--blanc); }
+  .pied a:hover { color: var(--sable-fonce); }
+  .pied-grille { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); padding-block: 3rem 2rem; }
+  .pied h2 { font-family: var(--sans); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sable-fonce); margin: 0 0 0.75rem; }
+  .pied-logo { display: block; width: 9.5rem; height: auto; background: var(--blanc); border-radius: 12px; padding: 0.5rem; margin-bottom: 1rem; }
+  .pied ul { list-style: none; padding: 0; margin: 0; }
+  .pied li { margin-bottom: 0.35rem; }
+  .pied-bas { border-top: 1px solid rgb(255 255 255 / 15%); padding-block: 1.25rem; font-size: 0.85rem; }
+  .pied-bas p { margin: 0; }
+</style>

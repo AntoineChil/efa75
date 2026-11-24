@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getLieu, jour, mois, fmtHeure } from '../site';
+
+interface Props { ev: CollectionEntry<'evenements'>; passe?: boolean }
+const { ev, passe = false } = Astro.props;
+const { titre, date, heureDebut, heureFin, lieu, categorie, inscription } = ev.data;
+const l = getLieu(lieu);
+const annee = date.slice(0, 4);
+---
+
+<article class:list={['carte', 'ev', { passe }]}>
+  <div class="ev-date" aria-hidden="true">
+    <span class="ev-jour">{jour(date)}</span>
+    <span class="ev-mois">{mois(date)}</span>
+    {passe && <span class="ev-annee">{annee}</span>}
+  </div>
+  <div class="carte-corps">
+    {categorie && <span class="etiquette">{categorie}</span>}
+    <h3><a href={`/agenda/${ev.id}/`}>{titre}</a></h3>
+    <p class="meta">
+      <span class="visuellement-cache">Le {jour(date)} {mois(date)} {annee}</span>
+      {heureDebut && <>{fmtHeure(heureDebut)}{heureFin && <> – {fmtHeure(heureFin)}</>}</>}
+      {heureDebut && l && ' · '}
+      {l && <>{l.nom}{l.ville && `, ${l.ville}`}</>}
+    </p>
+    {!passe && inscription === 'gratuite' && <p class="ev-insc">Inscription gratuite</p>}
+    {!passe && inscription === 'payante' && <p class="ev-insc">Réservation en ligne</p>}
+  </div>
+</article>
+
+<style>
+  .ev { flex-direction: row; }
+  .ev-date {
+    flex: 0 0 5rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--primaire); color: var(--blanc); padding: 0.75rem 0.25rem; text-align: center; line-height: 1.1;
+  }
+  .passe .ev-date { background: var(--gris); }
+  .ev-jour { font-family: var(--serif); font-size: 2rem; font-weight: 700; }
+  .ev-mois { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.06em; font-weight: 600; }
+  .ev-annee { font-size: 0.8rem; opacity: 0.85; }
+  .ev-insc { margin: 0.6rem 0 0; font-size: 0.88rem; font-weight: 600; color: var(--bleu); }
+</style>

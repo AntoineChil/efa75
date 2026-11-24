@@ -1,0 +1,194 @@
+# Configuration de l'interface d'administration (Sveltia CMS) — https://github.com/sveltia/sveltia-cms
+backend:
+  name: github
+  repo: AntoineChil/efa75
+  branch: main
+  commit_messages:
+    create: 'Ajout {{collection}} « {{slug}} »'
+    update: 'Modification {{collection}} « {{slug}} »'
+    delete: 'Suppression {{collection}} « {{slug}} »'
+    uploadMedia: 'Ajout du média « {{path}} »'
+    deleteMedia: 'Suppression du média « {{path}} »'
+
+locale: fr
+site_url: https://efa75.org
+display_url: https://efa75.org
+logo_url: /images/logo-efa75.png
+
+media_folder: public/medias/uploads
+public_folder: /medias/uploads
+
+collections:
+  # ---------------------------------------------------------------- Agenda
+  - name: evenements
+    label: Agenda – Événements
+    label_singular: événement
+    description: Les rencontres, conférences, réunions et sorties. Un événement passé passe automatiquement dans les archives.
+    folder: src/content/evenements
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: titre
+    slug: '{{fields.date}}-{{slug}}'
+    summary: '{{date}} — {{titre}}'
+    sortable_fields: [date, titre]
+    view_filters:
+      - { label: Rencontres, field: categorie, pattern: Rencontres }
+      - { label: Témoignages, field: categorie, pattern: Témoignages }
+      - { label: Conférences, field: categorie, pattern: Conférence }
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - name: date
+        label: Date
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: DD/MM/YYYY
+        time_format: false
+      - name: dateFin
+        label: Date de fin (si l'événement dure plusieurs jours)
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: DD/MM/YYYY
+        time_format: false
+        required: false
+      - { name: heureDebut, label: Heure de début (ex. 20:30), widget: string, required: false, pattern: ['^\d{2}:\d{2}$', 'Format HH:MM, par exemple 20:30'] }
+      - { name: heureFin, label: Heure de fin (ex. 22:30), widget: string, required: false, pattern: ['^\d{2}:\d{2}$', 'Format HH:MM, par exemple 22:30'] }
+      - name: lieu
+        label: Lieu
+        hint: Le lieu n'existe pas encore ? Ajoutez-le dans « Réglages > Lieux ».
+        widget: relation
+        collection: reglages
+        file: lieux
+        search_fields: ['lieux.*.nom']
+        value_field: 'lieux.*.id'
+        display_fields: ['lieux.*.nom']
+        required: false
+      - name: categorie
+        label: Type de rencontre
+        widget: select
+        required: false
+        options: [Rencontres, Témoignages, Conférence, Groupes de parole, Réunion postulants, Sortie familiale, Administratif]
+      - name: inscription
+        label: Inscription
+        widget: select
+        default: aucune
+        options:
+          - { label: "Pas d'inscription", value: aucune }
+          - { label: 'Gratuite – lien Google Form', value: gratuite }
+          - { label: 'Payante – lien HelloAsso', value: payante }
+      - name: lienInscription
+        label: Lien d'inscription (Google Form ou HelloAsso)
+        hint: Copiez l'adresse complète, qui commence par https://
+        widget: string
+        required: false
+        pattern: ['^https://', "L'adresse doit commencer par https://"]
+      - { name: image, label: Image (facultative), widget: image, required: false }
+      - { name: body, label: Description, widget: markdown }
+
+  # ---------------------------------------------------------------- Activités
+  - name: activites
+    label: Activités
+    label_singular: activité
+    description: Les activités régulières de l'association (réunions, groupes de parole, formations…). Les dates précises vont dans l'Agenda.
+    folder: src/content/activites
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: titre
+    slug: '{{slug}}'
+    summary: '{{ordre}}. {{titre}}'
+    sortable_fields: [ordre, titre]
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: ordre, label: Ordre d'affichage (1 = en premier), widget: number, value_type: int, default: 10 }
+      - { name: resume, label: Résumé (affiché sur la page Activités), widget: text, required: false }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: body, label: Description, widget: markdown }
+
+  # ---------------------------------------------------------------- Actualités
+  - name: actualites
+    label: Actualités
+    label_singular: actualité
+    folder: src/content/actualites
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: titre
+    slug: '{{slug}}'
+    summary: '{{date}} — {{titre}}'
+    sortable_fields: [date, titre]
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: date, label: Date de publication, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false }
+      - { name: dateIncertaine, label: Ne pas afficher la date, widget: boolean, default: false, required: false }
+      - { name: categories, label: Catégories, widget: select, multiple: true, required: false, options: [Vie de l'association, Fédération EFA, Adoption en France, Adoption internationale, Tam Tam, News/Blog] }
+      - { name: resume, label: Résumé (affiché dans la liste), widget: text, required: false }
+      - { name: image, label: Image (facultative), widget: image, required: false }
+      - { name: body, label: Texte, widget: markdown }
+
+  # ---------------------------------------------------------------- Pages
+  - name: pages
+    label: Pages du site
+    label_singular: page
+    description: Les pages fixes du site (association, adoption, bibliographie…). « accueil » est le texte de présentation de la page d'accueil.
+    folder: src/content/pages
+    create: false
+    delete: false
+    extension: md
+    format: frontmatter
+    identifier_field: titre
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: description, label: "Chapô / description courte (page accueil : texte d'introduction de « Qui sommes-nous »)", widget: text, required: false }
+      - { name: sommaire, label: Afficher un sommaire sur le côté (liens vers les titres), widget: boolean, default: false, required: false }
+      - name: chiffres
+        label: Chiffres clés (page accueil uniquement)
+        label_singular: chiffre
+        widget: list
+        required: false
+        summary: '{{fields.valeur}} – {{fields.libelle}}'
+        fields:
+          - { name: valeur, label: 'Chiffre (ex. 1953)', widget: string }
+          - { name: libelle, label: 'Libellé (ex. création du mouvement EFA)', widget: string }
+      - { name: image, label: Image de bandeau, widget: image, required: false }
+      - { name: body, label: Contenu, widget: markdown }
+
+  # ---------------------------------------------------------------- Réglages
+  - name: reglages
+    label: Réglages
+    editor: { preview: false }
+    files:
+      - name: general
+        label: Coordonnées et liens
+        file: src/data/reglages.json
+        format: json
+        fields:
+          - { name: nom, label: Nom court, widget: string }
+          - { name: nomComplet, label: Nom complet, widget: string }
+          - { name: slogan, label: Phrase de présentation (moteurs de recherche), widget: string }
+          - { name: emailInfos, label: E-mail – nos activités, widget: string }
+          - { name: emailPermanence, label: E-mail – questions sur l'adoption (permanence), widget: string }
+          - { name: lienFacebook, label: Page Facebook, widget: string }
+          - { name: lienLigneEcoute, label: Lien vers la ligne nationale d'écoute (site de la fédération), widget: string }
+          - { name: lienAdhesion, label: Lien HelloAsso – première adhésion, widget: string, hint: À mettre à jour chaque année }
+          - { name: lienReadhesion, label: Lien HelloAsso – ré-adhésion, widget: string, hint: À mettre à jour chaque année }
+          - { name: lienFormulaireContact, label: Lien Google Form de contact (facultatif), widget: string, required: false }
+          - { name: lienFederation, label: Site de la fédération, widget: string }
+      - name: lieux
+        label: Lieux des rencontres
+        file: src/data/lieux.json
+        format: json
+        fields:
+          - name: lieux
+            label: Lieux
+            label_singular: lieu
+            widget: list
+            summary: '{{fields.nom}} – {{fields.ville}}'
+            fields:
+              - { name: id, label: Identifiant (sans espace ni accent, ex. fiap), widget: string, pattern: ['^[a-z0-9-]+$', 'Lettres minuscules, chiffres et tirets uniquement'] }
+              - { name: nom, label: Nom du lieu, widget: string }
+              - { name: adresse, label: Adresse, widget: string, required: false }
+              - { name: codePostal, label: Code postal, widget: string, required: false }
+              - { name: ville, label: Ville, widget: string, required: false }
+              - { name: lat, label: Latitude (facultatif), widget: number, value_type: float, required: false }
+              - { name: lng, label: Longitude (facultatif), widget: number, value_type: float, required: false }

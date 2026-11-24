@@ -1,0 +1,128 @@
+---
+import { nav, site } from '../site';
+const courant = Astro.url.pathname;
+const actif = (href: string) => courant === href || (href !== '/' && courant.startsWith(href));
+---
+
+<header class="entete">
+  <div class="conteneur entete-in">
+    <a href="/" class="logo">
+      <img
+        src="/images/logo-efa75.png"
+        srcset="/images/logo-efa75.png 1x, /images/logo-efa75@2x.png 2x"
+        alt={`${site.nomComplet} – retour à l'accueil`}
+        width="150"
+        height="138"
+      />
+    </a>
+
+    <button class="burger" aria-expanded="false" aria-controls="menu-principal">
+      <span class="burger-barres" aria-hidden="true"></span>
+      <span class="visuellement-cache">Menu</span>
+    </button>
+
+    <nav id="menu-principal" class="menu" aria-label="Navigation principale">
+      <ul>
+        {
+          nav.map((entree) =>
+            'items' in entree && entree.items ? (
+              <li class="a-sous-menu">
+                <button class:list={['menu-lien', { actif: entree.items.some((i) => actif(i.href)) }]} aria-expanded="false">
+                  {entree.label}
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+                </button>
+                <ul class="sous-menu">
+                  {entree.items.map((i) => (
+                    <li><a href={i.href} aria-current={actif(i.href) ? 'page' : undefined}>{i.label}</a></li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li>
+                <a class:list={['menu-lien', { actif: actif(entree.href!) }]} href={entree.href} aria-current={actif(entree.href!) ? 'page' : undefined}>
+                  {entree.label}
+                </a>
+              </li>
+            ),
+          )
+        }
+        <li class="menu-cta"><a class="bouton jaune" href="/adherer/">Adhérer</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const burger = document.querySelector<HTMLButtonElement>('.burger')!;
+  const menu = document.getElementById('menu-principal')!;
+  burger.addEventListener('click', () => {
+    const ouvert = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!ouvert));
+    menu.classList.toggle('ouvert', !ouvert);
+  });
+  const sousMenus = document.querySelectorAll<HTMLButtonElement>('.a-sous-menu > button');
+  sousMenus.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ouvert = btn.getAttribute('aria-expanded') === 'true';
+      sousMenus.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      btn.setAttribute('aria-expanded', String(!ouvert));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.a-sous-menu')) sousMenus.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') sousMenus.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  });
+</script>
+
+<style>
+  .entete { background: var(--blanc); border-bottom: 1px solid var(--sable-fonce); position: sticky; top: 0; z-index: 50; }
+  .entete-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 7.5rem; }
+  .logo { display: block; padding-block: 0.5rem; flex-shrink: 0; }
+  .logo img { display: block; height: 6.5rem; width: auto; }
+
+  .menu > ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; }
+  .menu-lien {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.55rem 0.8rem; border-radius: 8px;
+    font: inherit; font-weight: 500; font-size: 0.98rem; color: var(--encre); text-decoration: none;
+    background: none; border: 0; cursor: pointer;
+  }
+  .menu-lien:hover, .menu-lien.actif { color: var(--primaire); background: var(--creme); }
+  .menu-lien svg { transition: transform 0.15s; }
+  .menu-lien[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .a-sous-menu { position: relative; }
+  .sous-menu {
+    list-style: none; margin: 0; padding: 0.4rem; position: absolute; top: calc(100% + 0.3rem); left: 0; min-width: 15rem;
+    background: var(--blanc); border-radius: 12px; box-shadow: var(--ombre); border: 1px solid var(--sable-fonce); display: none;
+  }
+  .menu-lien[aria-expanded='true'] + .sous-menu { display: block; }
+  .sous-menu a { display: block; padding: 0.55rem 0.8rem; border-radius: 8px; text-decoration: none; color: var(--encre); }
+  .sous-menu a:hover, .sous-menu a[aria-current] { background: var(--sable); color: var(--primaire-fonce); }
+  .menu-cta { margin-left: 0.5rem; }
+  .menu-cta .bouton { padding: 0.6rem 1.2rem; }
+
+  .burger { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
+  .burger-barres, .burger-barres::before, .burger-barres::after {
+    display: block; width: 24px; height: 2px; background: var(--encre); border-radius: 2px; position: relative; transition: transform 0.2s, background 0.2s;
+  }
+  .burger-barres::before, .burger-barres::after { content: ''; position: absolute; }
+  .burger-barres::before { top: -7px; }
+  .burger-barres::after { top: 7px; }
+  .burger[aria-expanded='true'] .burger-barres { background: transparent; }
+  .burger[aria-expanded='true'] .burger-barres::before { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded='true'] .burger-barres::after { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 1080px) {
+    .entete-in { min-height: 5.5rem; }
+    .logo img { height: 4.75rem; }
+    .burger { display: block; }
+    .menu { display: none; position: absolute; inset: 100% 0 auto; background: var(--blanc); border-bottom: 1px solid var(--sable-fonce); box-shadow: var(--ombre); max-height: calc(100vh - 5.5rem); overflow-y: auto; }
+    .menu.ouvert { display: block; }
+    .menu > ul { flex-direction: column; align-items: stretch; padding: 0.75rem 1.25rem 1.25rem; gap: 0; }
+    .menu-lien { width: 100%; justify-content: space-between; padding: 0.85rem 0.5rem; font-size: 1.05rem; border-bottom: 1px solid var(--sable); border-radius: 0; }
+    .sous-menu { position: static; box-shadow: none; border: 0; padding: 0 0 0.5rem 0.75rem; min-width: 0; }
+    .menu-cta { margin: 1rem 0 0; }
+    .menu-cta .bouton { width: 100%; justify-content: center; }
+  }
+</style>

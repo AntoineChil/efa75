@@ -1,0 +1,171 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+
+export async function getStaticPaths() {
+  return (await getCollection('pages'))
+    .filter((p) => p.id !== 'accueil')
+    .map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+const d = page.data;
+
+// Sommaire latéral (option « sommaire » de la page) : titres principaux + sous-titres
+const propre = (t: string) => t.replace(/\s+/g, ' ').replace(/[\s:]+$/, '').trim();
+const titres = headings.filter((h) => h.depth <= 4 && propre(h.text));
+const niveauMin = Math.min(...titres.map((h) => h.depth));
+const sommaire: { slug: string; text: string; sous: { slug: string; text: string }[] }[] = [];
+if (d.sommaire) {
+  for (const h of titres) {
+    const entree = { slug: h.slug, text: propre(h.text) };
+    if (h.depth === niveauMin || !sommaire.length) sommaire.push({ ...entree, sous: [] });
+    else sommaire[sommaire.length - 1].sous.push(entree);
+  }
+}
+const avecSommaire = sommaire.length > 1;
+---
+
+<Base titre={d.titre} description={d.description} image={d.image}>
+  <div class:list={[avecSommaire ? 'conteneur page-sommaire' : 'etroit']}>
+    <header class="page-tete">
+      <h1>{d.titre}</h1>
+      {d.description && <p class="chapo">{d.description}</p>}
+    </header>
+
+    {
+      avecSommaire && (
+        <details class="sommaire" open>
+          <summary>Sommaire</summary>
+          <nav aria-label="Sommaire de la page">
+            <ol>
+              {sommaire.map((s) => (
+                <li>
+                  <a href={`#${s.slug}`}>{s.text}</a>
+                  {s.sous.length > 0 && (
+                    <ol>
+                      {s.sous.map((ss) => (
+                        <li><a href={`#${ss.slug}`}>{ss.text}</a></li>
+                      ))}
+                    </ol>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
+      )
+    }
+
+    <div class="page-corps">
+    {d.image && <img src={d.image} alt="" class="bandeau" />}
+
+    {
+      page.id === 'adherer' && (
+        <div class="adhesion">
+          <p><strong>Adhérez en ligne en quelques minutes</strong>, paiement sécurisé par HelloAsso.</p>
+          <div>
+            <a class="bouton" href={site.lienAdhesion} target="_blank" rel="noopener">Première adhésion</a>
+            <a class="bouton secondaire" href={site.lienReadhesion} target="_blank" rel="noopener">Ré-adhésion</a>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      page.id === 'contact' && (
+        <div class="contact-cartes">
+          <div class="carte"><div class="carte-corps">
+            <h2>Nos activités</h2>
+            <p>Pour plus de détails sur nos rencontres et nos activités :</p>
+            <p><a href={`mailto:${site.emailInfos}`}>{site.emailInfos}</a></p>
+          </div></div>
+          <div class="carte"><div class="carte-corps">
+            <h2>Questions sur l'adoption</h2>
+            <p>Pour des informations concernant l'adoption :</p>
+            <p><a href={`mailto:${site.emailPermanence}`}>{site.emailPermanence}</a></p>
+          </div></div>
+          <div class="carte"><div class="carte-corps">
+            <h2>Ligne nationale d'écoute</h2>
+            <p>En difficulté dans votre projet d'adoption ou dans votre parentalité adoptive ? Le numéro et les horaires sont indiqués sur le <a href={site.lienLigneEcoute} target="_blank" rel="noopener">site de la fédération EFA</a>.</p>
+          </div></div>
+          {site.lienFormulaireContact && (
+            <div class="carte"><div class="carte-corps">
+              <h2>Formulaire</h2>
+              <p>Écrivez-nous via notre formulaire en ligne.</p>
+              <a class="bouton" href={site.lienFormulaireContact} target="_blank" rel="noopener">Ouvrir le formulaire</a>
+            </div></div>
+          )}
+        </div>
+      )
+    }
+
+    <div class="prose"><Content /></div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Sommaire : replié par défaut sur mobile ; met en évidence la rubrique en cours de lecture
+  const sommaire = document.querySelector<HTMLDetailsElement>('.sommaire');
+  if (sommaire) {
+    if (matchMedia('(max-width: 900px)').matches) sommaire.open = false;
+    const liens = [...sommaire.querySelectorAll<HTMLAnchorElement>('a')];
+    const cibles = liens.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+    const marquer = () => {
+      const seuil = 180;
+      let courant = cibles[0];
+      for (const c of cibles) if (c.getBoundingClientRect().top - seuil <= 0) courant = c;
+      liens.forEach((a) => a.toggleAttribute('aria-current', a.hash.slice(1) === courant?.id));
+    };
+    addEventListener('scroll', marquer, { passive: true });
+    marquer();
+    liens.forEach((a) => a.addEventListener('click', () => { if (matchMedia('(max-width: 900px)').matches) sommaire.open = false; }));
+  }
+</script>
+
+<style>
+  .etroit, .page-sommaire { padding-bottom: 4rem; }
+  .prose :global(:is(h2, h3, h4)) { scroll-margin-top: 9rem; }
+
+  /* ---------- Page avec sommaire latéral ---------- */
+  .page-sommaire {
+    /* Calé à gauche du conteneur : le sommaire est aligné sur le logo de l'en-tête */
+    display: grid; grid-template-columns: 17rem minmax(0, 46rem); gap: 0 3rem; justify-content: start;
+    grid-template-areas: 'tete tete' 'sommaire corps';
+  }
+  .page-sommaire .page-tete { grid-area: tete; }
+  .page-sommaire .page-corps { grid-area: corps; }
+  .sommaire {
+    grid-area: sommaire; position: sticky; top: 9rem; align-self: start; max-height: calc(100vh - 10rem); overflow-y: auto;
+    background: var(--sable); border-radius: var(--rayon); padding: 1rem 1.1rem; font-size: 0.92rem;
+  }
+  .sommaire summary { font-weight: 700; color: var(--bleu-fonce); cursor: pointer; list-style: none; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+  .sommaire summary::-webkit-details-marker { display: none; }
+  .sommaire ol { list-style: none; margin: 0; padding: 0; }
+  .sommaire nav > ol { margin-top: 0.6rem; }
+  .sommaire nav > ol > li { margin-bottom: 0.35rem; }
+  .sommaire ol ol { padding-left: 0.8rem; margin: 0.25rem 0 0.4rem; border-left: 2px solid var(--sable-fonce); }
+  .sommaire ol ol a { font-weight: 400; color: var(--gris); font-size: 0.86rem; }
+  .sommaire a { display: block; padding: 0.2rem 0.4rem; border-radius: 6px; text-decoration: none; color: var(--bleu-fonce); font-weight: 600; line-height: 1.35; }
+  .sommaire a:hover { background: var(--blanc); color: var(--primaire); }
+  .sommaire a[aria-current] { background: var(--blanc); color: var(--primaire); }
+
+  @media (max-width: 900px) {
+    .page-sommaire { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'tete' 'sommaire' 'corps'; }
+    .sommaire { position: static; max-height: none; margin-bottom: 1.5rem; }
+    .sommaire summary { display: flex; justify-content: space-between; }
+    .sommaire summary::after { content: '▾'; }
+    .sommaire[open] summary::after { content: '▴'; }
+  }
+  @media (min-width: 901px) {
+    .sommaire summary { pointer-events: none; } /* toujours ouvert sur ordinateur */
+  }
+  .adhesion { background: var(--sable); border-radius: var(--rayon); padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+  .adhesion p { margin: 0 0 0.9rem; }
+  .adhesion div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .contact-cartes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-bottom: 2rem; }
+  .contact-cartes h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+  .contact-cartes p { margin: 0 0 0.4rem; }
+</style>

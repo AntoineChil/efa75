@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { actualites, parAnnee } from '../../lib/contenu';
+
+const annees = parAnnee(await actualites());
+---
+
+<Base titre="Actualités" description="Actualités de l'adoption et de l'association EFA 75.">
+  <div class="conteneur">
+    <header class="page-tete">
+      <p class="surtitre">Actualités</p>
+      <h1>Les nouvelles de l'adoption</h1>
+      <p class="chapo">Informations sur l'adoption en France et à l'international, vie de l'association et de la fédération EFA.</p>
+    </header>
+    {
+      annees.map(([a, liste]) => (
+        <section class="annee">
+          <h2>{a}</h2>
+          <div class="grille">{liste.map((art) => <NewsCard article={art} />)}</div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .annee { margin-bottom: 3rem; }
+</style>

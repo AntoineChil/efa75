@@ -1,0 +1,8 @@
+# Fins de ligne identiques sous Windows et sur les serveurs (Netlify, GitHub)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.doc binary
+*.docx binary

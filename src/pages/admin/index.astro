@@ -1,0 +1,27 @@
+---
+// Interface d'administration (Sveltia CMS). Sa configuration est dans public/admin/config.yml.
+// Page volontairement sans le gabarit du site : le CMS occupe tout l'écran.
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Administration · EFA 75</title>
+    <link rel="icon" href="/favicon-48.png" type="image/png" />
+    <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <!-- Initialisation manuelle : on enregistre d'abord le bouton « Encadré » -->
+    <script is:inline>
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <script is:inline src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script is:inline src="/admin/encadre.js"></script>
+    <script is:inline>
+      CMS.init();
+    </script>
+  </body>
+</html>

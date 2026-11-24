@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { activite: CollectionEntry<'activites'>; niveau?: 'h2' | 'h3' }
+const { activite, niveau = 'h3' } = Astro.props;
+const { titre, resume, image } = activite.data;
+const Titre = niveau;
+---
+
+<article class="carte activite">
+  {image && <img src={image} alt="" loading="lazy" />}
+  <div class="carte-corps">
+    <Titre><a href={`/activites/${activite.id}/`}>{titre}</a></Titre>
+    {resume && <p>{resume}</p>}
+    <span class="suite">En savoir plus →</span>
+  </div>
+</article>
+
+<style>
+  /* Images affichées en entier (affiches, photos d'origine), sans recadrage */
+  .activite img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--sable); }
+  .activite h2, .activite h3 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+  .activite a { color: inherit; text-decoration: none; }
+  .activite a::after { content: ''; position: absolute; inset: 0; } /* toute la carte est cliquable */
+  .activite p { margin: 0 0 1rem; color: var(--gris); }
+  .suite { font-weight: 600; color: var(--primaire); }
+</style>

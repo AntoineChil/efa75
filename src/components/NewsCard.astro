@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDateCourte } from '../site';
+
+interface Props { article: CollectionEntry<'actualites'> }
+const { article } = Astro.props;
+const { titre, date, categories, image, resume } = article.data;
+// Extrait automatique : premières phrases du texte sans Markdown
+const extrait =
+  resume ??
+  (article.body ?? '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#*_>`\\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 170)
+    .replace(/\s\S*$/, '…');
+---
+
+<article class="carte">
+  {image && <img src={image} alt="" loading="lazy" class="actu-img" />}
+  <div class="carte-corps">
+    {categories[0] && <span class="etiquette">{categories[0]}</span>}
+    <h3><a href={`/actualites/${article.id}/`}>{titre}</a></h3>
+    {!article.data.dateIncertaine && <p class="meta"><time datetime={date}>{fmtDateCourte(date)}</time></p>}
+    {extrait && <p class="actu-extrait">{extrait}</p>}
+  </div>
+</article>
+
+<style>
+  .actu-img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; background: var(--sable); }
+  .actu-extrait { margin: 0.6rem 0 0; font-size: 0.95rem; color: var(--gris); }
+</style>
