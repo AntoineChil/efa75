@@ -23,7 +23,7 @@ for (const nom of (await readdir(ACTIVITES)).filter((f) => f.endsWith('.md'))) {
   const doc = parseDocument(m[1]);
   const a = doc.toJS() ?? {};
   const dates = Array.isArray(a.dates) ? a.dates.filter((d) => d && !vide(d.date)) : [];
-  if (!dates.length && !doc.has('dates')) continue;
+  if (!dates.length) continue; // pas de date à transformer (une liste vide est laissée telle quelle)
 
   const idActivite = nom.replace(/\.md$/, '');
   const corps = m[2].replace(/^\n+/, '');
