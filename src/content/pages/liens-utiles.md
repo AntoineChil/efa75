@@ -1,5 +1,6 @@
 ---
 titre: "Liens utiles"
+seo: "Les adresses utiles de l'adoption : BDA de Paris, AFA, MAI, CNAOP, OAA, associations par pays d'origine, parrainage et professionnels."
 sommaire: true
 ancienneUrl: "/liens-utiles/"
 ---

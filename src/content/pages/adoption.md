@@ -1,5 +1,6 @@
 ---
 titre: "L'adoption"
+seo: "S'informer sur l'adoption à Paris : agrément, démarches, adoption nationale et internationale, OAA. EFA 75 accompagne les candidats à l'adoption."
 ancienneUrl: "/page-d-exemple/"
 ---
 

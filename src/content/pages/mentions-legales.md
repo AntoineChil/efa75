@@ -1,5 +1,6 @@
 ---
 titre: "Mentions légales"
+seo: "Mentions légales du site d'EFA 75 : éditeur, hébergement et données personnelles."
 ---
 
 > **À compléter par le bureau de l'association** avant la mise en ligne (champs entre crochets).

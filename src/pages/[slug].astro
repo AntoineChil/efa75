@@ -27,7 +27,7 @@ if (d.sommaire) {
 const avecSommaire = sommaire.length > 1;
 ---
 
-<Base titre={d.titre} description={d.description} image={d.image}>
+<Base titre={d.titre} description={d.seo ?? d.description} image={d.image}>
   <div class:list={[avecSommaire ? 'conteneur page-sommaire' : 'etroit']}>
     <header class="page-tete">
       <h1>{d.titre}</h1>

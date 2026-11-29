@@ -17,6 +17,8 @@ const pages = defineCollection({
     titre: z.string(),
     image: optionnel(z.string()),
     description: optionnel(z.string()),
+    // Description pour les moteurs de recherche, non affichée sur la page (sinon : description)
+    seo: optionnel(z.string()),
     // Affiche un sommaire latéral avec des liens vers les titres de la page
     sommaire: z.preprocess(sansVide, z.boolean().default(false)),
     // Page d'accueil uniquement : chiffres clés affichés en tuiles

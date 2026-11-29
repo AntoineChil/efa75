@@ -1,5 +1,6 @@
 ---
 titre: "Communiqué – Création du CNA"
+seo: "Communiqué sur la création du Conseil national des adoptés (CNA), qui porte la parole des personnes adoptées en France."
 ancienneUrl: "/communique-creation-du-cna/"
 ---
 

@@ -1,5 +1,6 @@
 ---
 titre: "Bibliographie"
+seo: "Livres, revue Accueil et publications EFA sélectionnés par EFA 75 pour accompagner postulants, parents adoptifs et enfants adoptés."
 ancienneUrl: "/bibliographie/"
 ---
 

@@ -1,5 +1,6 @@
 ---
 titre: "Qui sommes-nous ?"
+seo: "EFA 75, association parisienne d'Enfance & Familles d'Adoption : nos objectifs, qui peut nous rejoindre et nos activités pour les familles adoptives."
 ancienneUrl: "/a-votre-service/"
 ---
 
