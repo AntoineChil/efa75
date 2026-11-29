@@ -1,0 +1,13 @@
+// Configuration Cloudflare (Workers, fichiers statiques uniquement).
+// Le site est 100 % statique : Cloudflare sert simplement le dossier dist/ généré par « npm run build »,
+// avec public/_redirects (anciennes URL WordPress) et public/_headers (cache).
+// Sa présence empêche aussi « wrangler deploy » de reconfigurer le projet tout seul (adaptateur Astro, etc.).
+{
+  "name": "efa75",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

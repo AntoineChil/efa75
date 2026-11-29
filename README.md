@@ -40,17 +40,17 @@ Les images et PDF ne sont pas dans l'export XML : copiez le dossier `wp-content/
 ## Mise en ligne (une seule fois)
 
 1. Dépôt GitHub **public** `AntoineChil/efa75` (déjà fait).
-2. **Cloudflare Pages** : compte gratuit sur https://dash.cloudflare.com › *Workers & Pages › Create › Pages › Connect to Git*, choisir le dépôt, puis :
-   - *Framework preset* : Astro · *Build command* : `npm run build` · *Build output directory* : `dist`
-   - Node 22 est lu dans `.nvmrc` ; les redirections (`public/_redirects`) et en-têtes (`public/_headers`) sont pris en compte tels quels.
+2. **Cloudflare** : compte gratuit sur https://dash.cloudflare.com › *Workers & Pages › Create › Import a repository*, choisir le dépôt, puis :
+   - *Build command* : `npm run build` · *Deploy command* : `npx wrangler deploy`
+   - La configuration est dans `wrangler.jsonc` (site statique servi depuis `dist/`, sans adaptateur). Node 22 est lu dans `.nvmrc` ; les redirections (`public/_redirects`, sans doublon : Cloudflare les refuse) et en-têtes (`public/_headers`) sont pris en compte.
 3. **Connexion à l'admin** (« Se connecter avec GitHub ») avec [Sveltia CMS Auth](https://github.com/sveltia/sveltia-cms-auth), un petit service gratuit sur Cloudflare :
    - déployer le Worker avec le bouton *Deploy to Cloudflare* de sa page GitHub ;
    - sur https://github.com/settings/applications/new, créer une OAuth App avec l'URL de rappel `https://<nom-du-worker>.<compte>.workers.dev/callback` ;
-   - dans le Worker (*Settings › Variables*), définir `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (chiffré) et `ALLOWED_DOMAINS` (adresse du site, ex. `efa75.pages.dev, efa75.org`) ;
+   - dans le Worker (*Settings › Variables*), définir `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (chiffré) et `ALLOWED_DOMAINS` (adresses du site, ex. `efa75.<compte>.workers.dev, efa75.org, www.efa75.org`) ;
    - dans `public/admin/config.yml`, ajouter sous `backend:` la ligne `base_url: https://<nom-du-worker>.<compte>.workers.dev`.
 4. Inviter chaque bénévole comme collaborateur (rôle *Write*) du dépôt GitHub.
-5. Reconstruction quotidienne (événements passés vers les archives, actualités de la fédération) : dans Cloudflare Pages, *Settings › Builds › Deploy hooks*, créer un hook et l'enregistrer comme secret GitHub `DEPLOY_HOOK` (voir `.github/workflows/reconstruction-quotidienne.yml`).
-6. Vérifier le site sur l'adresse `*.pages.dev`, puis dans Cloudflare Pages *Custom domains* ajouter `efa75.org` et `www.efa75.org` et suivre les instructions DNS (chez Gandi).
+5. Reconstruction quotidienne (événements passés vers les archives, actualités de la fédération) : dans Cloudflare (projet › *Settings › Builds › Deploy hooks*), créer un hook et l'enregistrer comme secret GitHub `DEPLOY_HOOK` (voir `.github/workflows/reconstruction-quotidienne.yml`).
+6. Vérifier le site sur l'adresse `*.workers.dev`, puis dans Cloudflare (projet › *Settings › Domains & Routes*) ajouter `efa75.org` et `www.efa75.org` et suivre les instructions DNS (chez Gandi).
 7. Netlify : une fois tout vérifié, désactiver les builds automatiques (*Build settings › Stop builds*) ou supprimer le projet ; `netlify.toml` peut alors être supprimé.
 8. Compléter `src/content/pages/mentions-legales.md`.
 

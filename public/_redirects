@@ -104,6 +104,5 @@
 /rencontres/*  /agenda/  301
 /contactez-nous/  /contact/  301
 /lequipe/  /association/  301
-/federation-efa-alerte-poliomyelite/  /actualites/  301
 /category/*  /actualites/  301
 /wp-content/uploads/*  /medias/:splat  301
