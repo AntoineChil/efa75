@@ -4,7 +4,7 @@ Refonte du site WordPress d'EFA 75 (Enfance & Familles d'Adoption de Paris).
 
 - **Astro** génère un site 100 % statique dans `dist/`
 - **Sveltia CMS** (`/admin`) permet aux bénévoles d'éditer agenda, actualités, pages et réglages ; il enregistre directement dans le dépôt GitHub
-- **Netlify** reconstruit et publie le site à chaque modification
+- **Cloudflare Pages** reconstruit et publie le site à chaque modification (gratuit : 500 publications par mois, bande passante illimitée). Netlify a été abandonné : son offre gratuite ne permet qu'une vingtaine de publications par mois.
 - Adhésions et événements payants : **HelloAsso** · inscriptions gratuites : **Google Forms**
 
 ## Commandes
@@ -39,13 +39,19 @@ Les images et PDF ne sont pas dans l'export XML : copiez le dossier `wp-content/
 
 ## Mise en ligne (une seule fois)
 
-1. Créer un dépôt GitHub (privé ou public) et y pousser ce dossier.
-2. Remplacer `COMPTE-GITHUB/efa75` par le nom du dépôt dans `public/admin/config.yml`.
-3. Netlify : *Add new site > Import from GitHub*, choisir le dépôt (les réglages de build sont lus dans `netlify.toml`).
-4. Connexion au CMS : sur https://github.com/settings/applications/new, créer une OAuth App avec l'URL de rappel `https://api.netlify.com/auth/done` ; puis dans Netlify, *Project configuration > Security > OAuth > Install Provider > GitHub*, saisir le Client ID et le Client Secret. Ne pas définir `base_url` dans `public/admin/config.yml`.
-5. Inviter chaque bénévole comme collaborateur du dépôt GitHub.
-6. Reconstruction quotidienne (archives automatiques des événements passés) : créer un *Build hook* Netlify et l'enregistrer comme secret GitHub `NETLIFY_BUILD_HOOK` (voir `.github/workflows/reconstruction-quotidienne.yml`).
-7. Vérifier le site sur l'adresse `*.netlify.app`, puis chez Gandi faire pointer le domaine `efa75.org` vers Netlify (*Domain management* dans Netlify indique les enregistrements DNS).
+1. Dépôt GitHub **public** `AntoineChil/efa75` (déjà fait).
+2. **Cloudflare Pages** : compte gratuit sur https://dash.cloudflare.com › *Workers & Pages › Create › Pages › Connect to Git*, choisir le dépôt, puis :
+   - *Framework preset* : Astro · *Build command* : `npm run build` · *Build output directory* : `dist`
+   - Node 22 est lu dans `.nvmrc` ; les redirections (`public/_redirects`) et en-têtes (`public/_headers`) sont pris en compte tels quels.
+3. **Connexion à l'admin** (« Se connecter avec GitHub ») avec [Sveltia CMS Auth](https://github.com/sveltia/sveltia-cms-auth), un petit service gratuit sur Cloudflare :
+   - déployer le Worker avec le bouton *Deploy to Cloudflare* de sa page GitHub ;
+   - sur https://github.com/settings/applications/new, créer une OAuth App avec l'URL de rappel `https://<nom-du-worker>.<compte>.workers.dev/callback` ;
+   - dans le Worker (*Settings › Variables*), définir `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (chiffré) et `ALLOWED_DOMAINS` (adresse du site, ex. `efa75.pages.dev, efa75.org`) ;
+   - dans `public/admin/config.yml`, ajouter sous `backend:` la ligne `base_url: https://<nom-du-worker>.<compte>.workers.dev`.
+4. Inviter chaque bénévole comme collaborateur (rôle *Write*) du dépôt GitHub.
+5. Reconstruction quotidienne (événements passés vers les archives, actualités de la fédération) : dans Cloudflare Pages, *Settings › Builds › Deploy hooks*, créer un hook et l'enregistrer comme secret GitHub `DEPLOY_HOOK` (voir `.github/workflows/reconstruction-quotidienne.yml`).
+6. Vérifier le site sur l'adresse `*.pages.dev`, puis dans Cloudflare Pages *Custom domains* ajouter `efa75.org` et `www.efa75.org` et suivre les instructions DNS (chez Gandi).
+7. Netlify : une fois tout vérifié, désactiver les builds automatiques (*Build settings › Stop builds*) ou supprimer le projet ; `netlify.toml` peut alors être supprimé.
 8. Compléter `src/content/pages/mentions-legales.md`.
 
 Test du CMS en local : `npm run dev`, puis ouvrir http://localhost:4321/admin/ dans Chrome ou Edge et choisir **Travailler avec le dépôt local** (sélectionner ce dossier).

@@ -1,6 +1,7 @@
-# Reconstruit le site chaque nuit pour que les événements passés basculent dans les archives.
-# Prérequis : créer un « Build hook » dans Netlify (Site configuration > Build & deploy > Build hooks)
-# et l'enregistrer dans GitHub (Settings > Secrets and variables > Actions) sous le nom NETLIFY_BUILD_HOOK.
+# Reconstruit le site chaque nuit pour que les événements passés basculent dans les archives
+# et que les actualités de la fédération soient mises à jour.
+# Prérequis : créer un « Deploy hook » dans Cloudflare Pages (projet > Settings > Builds > Deploy hooks)
+# et l'enregistrer dans GitHub (Settings > Secrets and variables > Actions) sous le nom DEPLOY_HOOK.
 # Tant que ce secret n'existe pas, la tâche ne fait rien (et n'échoue pas).
 name: Reconstruction quotidienne
 on:
@@ -11,12 +12,12 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Déclencher le build Netlify
+      - name: Déclencher la reconstruction du site
         env:
-          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          HOOK: ${{ secrets.DEPLOY_HOOK }}
         run: |
           if [ -z "$HOOK" ]; then
-            echo "Secret NETLIFY_BUILD_HOOK absent : rien à faire."
+            echo "Secret DEPLOY_HOOK absent : rien à faire."
             exit 0
           fi
-          curl -fsS -X POST -d '{}' "$HOOK"
+          curl -fsS -X POST "$HOOK"
