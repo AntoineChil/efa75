@@ -34,7 +34,7 @@ collections:
   - name: evenements
     label: Agenda – Événements
     label_singular: événement
-    description: Les rencontres, conférences, réunions et sorties. Un événement passé passe automatiquement dans les archives.
+    description: "Les rencontres ponctuelles : conférences, réunions, sorties. Un événement passé passe automatiquement dans les archives. ⚠ Les dates des activités (galette, groupes de parole…) n'apparaissent pas ici : elles se modifient dans Activités › l'activité › « Dates dans l'agenda »."
     folder: src/content/evenements
     create: true
     extension: md
@@ -100,7 +100,7 @@ collections:
   - name: activites
     label: Activités
     label_singular: activité
-    description: Les activités régulières de l'association (réunions, groupes de parole, formations…). Les dates précises vont dans l'Agenda.
+    description: "Les activités de l'association (groupes de parole, réunions, formations, galette…). Pour les afficher dans l'agenda, ajoutez leurs dates dans le bloc « Dates dans l'agenda » de l'activité : c'est là qu'elles se modifient."
     folder: src/content/activites
     create: true
     extension: md
