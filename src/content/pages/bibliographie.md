@@ -1,7 +1,11 @@
 ---
-titre: "Bibliographie"
-seo: "Livres, revue Accueil et publications EFA sélectionnés par EFA 75 pour accompagner postulants, parents adoptifs et enfants adoptés."
-ancienneUrl: "/bibliographie/"
+titre: Bibliographie
+description: ''
+seo: Livres, revue Accueil et publications EFA sélectionnés par EFA 75 pour accompagner postulants, parents adoptifs et enfants adoptés.
+sommaire: false
+chiffres: []
+image: ''
+ancienneUrl: /bibliographie/
 ---
 
 <img src="/medias/2018/10/etagere-murale-livre-enfant-tag-re-enfant-50-mod-les-de-rangements-pour-la-rentr-e-archzine-fr-etagere-murale-enfant-jouet-livres-etagere.jpg" alt="" class="alignnone" width="700" height="340" loading="lazy">
@@ -15,15 +19,20 @@ Parce qu'être parent adoptif est difficile, que cela s'apprend par l'échange a
 **Revue nationale publiée par Enfance & Familles d’Adoption** depuis près de 50 ans, Accueil est la seule revue en langue française spécialisée sur l’adoption. Une revue spécialisée, mais écrite dans un style clair, proposant témoignages et articles dans un format aéré où un graphisme créatif accompagne et prolonge les écrits.
 Vous trouverez dans cette revue des témoignages d’adoptés et d’adoptants, qui apportent un éclairage complémentaire et indispensable à des articles émanant de travailleurs sociaux, psychologues, psychanalystes, sociologues, juristes, écrivains, chercheurs. Outre l’intérêt qu’ils présentent pour les thématiques abordées dans la revue, ces témoignages – vos témoignages – permettent d’être au plus près des réalités et des questions de l’adoption vécue au quotidien. Novatrice, la revue apporte à ses lecteurs des informations, des analyses, des retours d’études, dans un style clair, qui n’ont bien souvent pas été abordés auparavant dans d’autres publications françaises.
 
-#### La dernière revue Accueil : 
+## La dernière revue Accueil : 
 
-<img src="https://www.adoptionefa.org/wp-content/uploads/2025/10/216_couv-730x1030.jpg" alt="" class="alignleft" width="194" height="273" loading="lazy">
 
-**Accueil n° 216, octobre 2025 – La famille élargie dans l’adoption**
+#### Dernier numéro N°220, octobre 2026
 
-Si l’adoption est la création d’un lien de filiation entre un enfant et son ou ses parents, l’hospitalité généalogique (Jean-Philippe Pierron), elle, est l’accueil et la place que lui fait la famille élargie. Grâce à elle, l’enfant en deviendra un membre à part entière. Or, la parole et les ressentis de la famille élargie sont peu entendus au moment du projet : comment se situe-t-elle par rapport au projet ? Quelles sont ses inquiétudes et/ou questions ? De quel espace de parole et de préparation peut-elle bénéficier ?
+![Dernier numéro N°220, octobre 2026](/medias/uploads/accuil%20n%C3%A0%20220.webp "Retrouvailles")
 
-Avant et plus encore lors de l’arrivée de l’enfant, les membres de la famille élargie auront un rôle à jouer auprès des nouveaux parents. Comment aider ces derniers ? les soutenir ? À quels moments ? Quel rôle chacun pourra-t-il avoir auprès de l’enfant ?
+##### Retrouvailles
+
+Les retrouvailles, quand elles ont lieu, constituent un moment singulier, souvent chargé d’attentes, d’émotions et d’incertitudes. Elles peuvent être espérées de longue date, redoutées, idéalisées, ou survenir de manière plus inattendue.
+
+Comment se prépare ce moment ? Comment est-il vécu ? Quelles en sont les répercussions pour chacun ? Les retrouvailles ne se résument pas à un instant. Elles s’inscrivent dans une temporalité plus longue : un avant, un pendant, un après.
+
+Dans le prolongement des questionnements liés à la recherche des origines abordé dans le dossier n° 219, ce second dossier s’intéresse au moment, parfois attendu, parfois imprévu, des retrouvailles et à leurs effets dans le temps.
 
 #### Les numéros récents ou anciens, se procurer un ancien numéro..
 
@@ -64,7 +73,7 @@ Stupéfiant de talent, d’énergie et de force, Les gens de Bilbao naissent o�
 
 <img src="https://m.media-amazon.com/images/I/81mpTlaRJCL._SL1500_.jpg" alt="" class="alignleft" width="180" height="239" loading="lazy">
 
-**Yuan, journal d'une adoption de [Marie Jaffredo](https://www.amazon.fr/s/ref=dp_byline_sr_ebooks_1?ie=UTF8&field-author=Marie+Jaffredo&text=Marie+Jaffredo&sort=relevancerank&search-alias=digital-text) (Auteur)    Octobre 2019**
+**Yuan, journal d'une adoption de** **[Marie Jaffredo](https://www.amazon.fr/s/ref=dp_byline_sr_ebooks_1?ie=UTF8&field-author=Marie+Jaffredo&text=Marie+Jaffredo&sort=relevancerank&search-alias=digital-text)** **(Auteur)    Octobre 2019**
 
 Un récit tendre et sincère sur le parcours d’une adoption
 
@@ -150,7 +159,7 @@ Vous désirez parfaire vos connaissances pour mieux accompagner votre enfant ? C
 
 <img src="https://m.media-amazon.com/images/I/71+vmAP5+8L._SL1500_.jpg" alt="" class="alignleft" width="186" height="279" loading="lazy">
 
-**Attachement et adoption: Outils pratiques pour les professionnels et parents .**de [Deborah D Gray](https://www.amazon.fr/Deborah-D-Gray/e/B001JS4R5G/ref=dp_byline_cont_ebooks_1)(Auteur), [Johanne Lemieux](https://www.amazon.fr/s/ref=dp_byline_sr_ebooks_2?ie=UTF8&field-author=Johanne+Lemieux&text=Johanne+Lemieux&sort=relevancerank&search-alias=digital-text)(Préface) oct 2023
+\*\*Attachement et adoption: Outils pratiques pour les professionnels et parents .\*\*de [Deborah D Gray](https://www.amazon.fr/Deborah-D-Gray/e/B001JS4R5G/ref=dp_byline_cont_ebooks_1)(Auteur), [Johanne Lemieux](https://www.amazon.fr/s/ref=dp_byline_sr_ebooks_2?ie=UTF8&field-author=Johanne+Lemieux&text=Johanne+Lemieux&sort=relevancerank&search-alias=digital-text)(Préface) oct 2023
 
 Ce livre présente les différentes étapes du développement de tout enfant, puis explique les perturbations vécues par l'enfant suite au traumatisme de l'abandon. De nombreux sujets essentiels y sont abordés :
 
@@ -163,7 +172,7 @@ Ce livre présente les différentes étapes du développement de tout enfant, pu
 
 <img src="https://m.media-amazon.com/images/I/71X0+ewqi8L._SL1500_.jpg" alt="" class="alignleft" width="145" height="218" loading="lazy">
 
-**Comprendre l'attachement et ses troubles: Théorie et pratique** de [Vivien Prior](https://www.amazon.fr/Vivien-Prior/e/B004N1GW4A/ref=dp_byline_cont_book_1) et [Danya Glaser](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Danya+Glaser&text=Danya+Glaser&sort=relevancerank&search-alias=books-fr) \- janvier 2022
+**Comprendre l'attachement et ses troubles: Théorie et pratique** de [Vivien Prior](https://www.amazon.fr/Vivien-Prior/e/B004N1GW4A/ref=dp_byline_cont_book_1) et [Danya Glaser](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Danya+Glaser&text=Danya+Glaser&sort=relevancerank&search-alias=books-fr) - janvier 2022
 
 Tout comprendre sur la théorie de l'attachement, son influence sur le développement de l'enfant et ses implications dans la pratique clinique.
 
@@ -179,7 +188,7 @@ Cet ouvrage, principalement destiné aux psychologues, psychiatres, enseignants,
 
 **Nos adoptions T01: Nous t'avons adopté - octobre 2023**
 
-**de [Jung](https://www.amazon.fr/Jung/e/B004MSQNWA/ref=dp_byline_cont_book_1) (Auteur), [Laetitia Marty](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Laetitia+Marty&text=Laetitia+Marty&sort=relevancerank&search-alias=books-fr) (Avec la contribution de)**
+**de** **[Jung](https://www.amazon.fr/Jung/e/B004MSQNWA/ref=dp_byline_cont_book_1)** **(Auteur),** **[Laetitia Marty](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Laetitia+Marty&text=Laetitia+Marty&sort=relevancerank&search-alias=books-fr)** **(Avec la contribution de)**
 
 Olivier, Mélanie, Cécile et Cyril sont tous des Coréens adoptés. Tous les quatre ont un jour décidé de rechercher leurs parents biologiques. Jung et Laëtitia Marty nous partagent les témoignages de leurs parents adoptifs, dévoilant, avec pudeur et finesse, la façon dont chacun a vécu cette quête. Un album vibrant de sincérité !
 
@@ -216,7 +225,7 @@ La dyspraxie est un trouble neurologique qui provoque des difficultés dans la p
 
 <img src="https://m.media-amazon.com/images/I/71b39zriQyL._SL1428_.jpg" alt="" class="alignleft" width="196" height="233" loading="lazy">
 
-**Dys et célèbres** de [Guillemette Faure](https://www.amazon.fr/Guillemette-Faure/e/B001K7AVG0/ref=dp_byline_cont_book_1) (Auteur), [Mikankey](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Mikankey&text=Mikankey&sort=relevancerank&search-alias=books-fr) (Illustrations)\-mai 2022
+**Dys et célèbres** de [Guillemette Faure](https://www.amazon.fr/Guillemette-Faure/e/B001K7AVG0/ref=dp_byline_cont_book_1) (Auteur), [Mikankey](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Mikankey&text=Mikankey&sort=relevancerank&search-alias=books-fr) (Illustrations)-mai 2022
 
 Léonard de Vinci, Mohamed Ali, Erin Brockovich, Mika, Franck Gastambide, Alex Lutz, Keira Knightley, Orlando Bloom... Ils et elles ont en commun d'être dyslexiques. D'avoir trouvé des astuces pour contourner leurs difficultés. D'avoir aussi développé d'incroyables talents qui leur ont permis de réaliser leurs rêves. Être dyslexique demande une grande capacité d'adaptation. Les enfants qui présentent ce trouble peuvent découvrir en eux des ressources insoupçonnées et une formidable créativité, liée à leur façon d'appréhender les choses autrement. A l'image des 24 DYS célèbres présentés dans ce livre, devenus artistes... acteur.ice.s, réalisateurs, Première ministre, chanteur, sportifs de l'extrême, chef cuisinier, architecte, ils et elles sont autant de modèles positifs et inspirants pour envisager l'avenir avec confiance.
 
@@ -245,7 +254,7 @@ Nous avons attendu ta venue très longtemps. Nous ne savions pas quand tu arrive
 
 <img src="https://m.media-amazon.com/images/I/51M+cUdw2oL._SL1125_.jpg" alt="" class="alignleft" width="239" height="269" loading="lazy">
 
-**Mes parents pour la vie**de [Elsa Devernois](https://www.amazon.fr/s/ref=dp_byline_sr_book_1?ie=UTF8&field-author=Elsa+Devernois&text=Elsa+Devernois&sort=relevancerank&search-alias=books-fr)(Auteur), [Barroux](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Barroux&text=Barroux&sort=relevancerank&search-alias=books-fr)(Illustrations)\- janvier 2023
+**Mes parents pour la vie**de [Elsa Devernois](https://www.amazon.fr/s/ref=dp_byline_sr_book_1?ie=UTF8&field-author=Elsa+Devernois&text=Elsa+Devernois&sort=relevancerank&search-alias=books-fr)(Auteur), [Barroux](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Barroux&text=Barroux&sort=relevancerank&search-alias=books-fr)(Illustrations)- janvier 2023
 
  Nathan veut que l'on renvoie sa sœur dans son pays d'origine. Et lui, d'où vient-il? Une discussion chaude et amoureuse sur l'adoption, et le vrai sens du mot parent.
 
@@ -273,13 +282,13 @@ Fausse maman est un livre pour enfant qui porte sur l'adoption. Le deuxième liv
 
 <img src="https://m.media-amazon.com/images/I/81Ru+KZL6yL._SL1500_.jpg" alt="" class="alignleft" width="203" height="237" loading="lazy">
 
-**Ma famille génial-logique**de [Gwendoline Raisson](https://www.amazon.fr/Gwendoline-Raisson/e/B004MRTTR2/ref=dp_byline_cont_book_1)(Auteur), [Magali Le Huche](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Magali+Le+Huche&text=Magali+Le+Huche&sort=relevancerank&search-alias=books-fr)(Auteur) \- avril 2021
+**Ma famille génial-logique**de [Gwendoline Raisson](https://www.amazon.fr/Gwendoline-Raisson/e/B004MRTTR2/ref=dp_byline_cont_book_1)(Auteur), [Magali Le Huche](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Magali+Le+Huche&text=Magali+Le+Huche&sort=relevancerank&search-alias=books-fr)(Auteur) - avril 2021
 
 "Sophie, c'est ma belle-mère. C'est vrai qu'elle est belle, mais je crois que même si elle était moche, ce serait quand même ma belle-mère. Parce qu'une moche-mère, ça ne se dit pas."Timothée a une famille à rallonges, avec des demi-frères et soeurs, des tontons mini-format, quatre grands-mères...Alors pas facile de dessiner son arbre généalogique qui ressemble plutôt à une forêt... où il fait bon s'abriter. En fin d'ouvrage : un poster à compléter pour dessiner ta propre famille.
 
 <img src="https://m.media-amazon.com/images/I/71aSfJuvFBL._SL1348_.jpg" alt="" class="alignleft" width="201" height="222" loading="lazy">
 
-**Autant de familles que d'étoiles dans le ciel** de [Emilie Chazerand](https://www.amazon.fr/s/ref=dp_byline_sr_book_1?ie=UTF8&field-author=Emilie+Chazerand&text=Emilie+Chazerand&sort=relevancerank&search-alias=books-fr) (Auteur), [Clémence Sauvage](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Cl%C3%A9mence+Sauvage&text=Cl%C3%A9mence+Sauvage&sort=relevancerank&search-alias=books-fr) (Artiste)\- janvier 2024
+**Autant de familles que d'étoiles dans le ciel** de [Emilie Chazerand](https://www.amazon.fr/s/ref=dp_byline_sr_book_1?ie=UTF8&field-author=Emilie+Chazerand&text=Emilie+Chazerand&sort=relevancerank&search-alias=books-fr) (Auteur), [Clémence Sauvage](https://www.amazon.fr/s/ref=dp_byline_sr_book_2?ie=UTF8&field-author=Cl%C3%A9mence+Sauvage&text=Cl%C3%A9mence+Sauvage&sort=relevancerank&search-alias=books-fr) (Artiste)- janvier 2024
 
 "LA" famille, cela n'existe pas ! Il y a DES familles, naturelles ou choisies. Cet album documentaire doux, poétique (et drôle !) décomplexera celles et ceux qui grandissent ou ont grandi dans une famille atypique, donne à la notion de famille et de lien entre les générations un sens nouveau, et permet de comprendre que même quand on se sent seul.e au monde, on appartient à une famille.
 
@@ -293,7 +302,7 @@ En sortant de chez lui le matin, un écureuil trouve une drôle de boule piquant
 
 <img src="https://m.media-amazon.com/images/I/81pweDSoqVL._SL1500_.jpg" alt="" class="alignleft" width="246" height="255" loading="lazy">
 
-**Le nid**    de [Sandra Le Guen](https://www.amazon.fr/Sandra-Le-Guen/e/B0744K52MP/ref=dp_byline_cont_book_1) (Auteur), [Coralie Saudo](https://www.amazon.fr/Coralie-Saudo/e/B004MT4BV4/ref=dp_byline_cont_book_2) (Illustrations)\- mai 2017
+**Le nid**    de [Sandra Le Guen](https://www.amazon.fr/Sandra-Le-Guen/e/B0744K52MP/ref=dp_byline_cont_book_1) (Auteur), [Coralie Saudo](https://www.amazon.fr/Coralie-Saudo/e/B004MT4BV4/ref=dp_byline_cont_book_2) (Illustrations)- mai 2017
 
 Chaque année au printemps, l'oiselle et l'oiseau font leur nid. Ils choisissent le meilleur endroit, sélectionnent soigneusement chaque brindille pour construire un cocon douillet à leurs petits. Le temps passe et malgré leur persévérance, leur nid reste vide. La tristesse les envahit quand une arrivée inattendue concrétise leur rêve. Un album tout doux sur l'adoption.  Un très bel album sur l'adoption tout en volume.
 
