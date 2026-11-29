@@ -10,4 +10,4 @@ Serge Boimare donnera à l'occasion de l'assemblée générale dEFA75, une conf�
 
 Ancien instituteur spécialisé auprès des élèves en grandes difficultés, ce psychopédagogue pratique une démarche originale auprès d'enfants et adolescents ayant du mal à entrer dans les apprentissages scolaires.
 
-Auteur du livre "la peur d'apprendre", [en savoir plus](https://www.dunod.com/sciences-humaines-et-sociales/enfant-et-peur-d-apprendre)
+Auteur du livre "la peur d'apprendre".

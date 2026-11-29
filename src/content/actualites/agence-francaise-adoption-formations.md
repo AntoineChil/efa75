@@ -15,4 +15,4 @@ Des réunions d’information pour les candidats ayant **un projet pour un enfan
 
 Toutes les formations du premiers semestre sont complètes, mais restez informés. L'AFA propose également des réunions sur d'autres thématiques.
 
-**Lire toutes les informations sur le [site de l'AFA](http://www.agence-adoption.fr/lafa-vous-accompagne/dates-de-preparation-des-familles/)**
+**Lire toutes les informations sur le [site de l'AFA](https://www.agence-adoption.fr/lafa-vous-accompagne/dates-de-preparation-des-familles/)**

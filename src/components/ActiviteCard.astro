@@ -8,7 +8,7 @@ const Titre = niveau;
 ---
 
 <article class="carte activite">
-  {image && <img src={image} alt="" loading="lazy" />}
+  {image ? <img src={image} alt="" loading="lazy" class="activite-img" /> : <div class="vignette-vide" aria-hidden="true"><img src="/images/logo-efa75.png" alt="" loading="lazy" /></div>}
   <div class="carte-corps">
     <Titre><a href={`/activites/${activite.id}/`}>{titre}</a></Titre>
     {resume && <p>{resume}</p>}
@@ -18,7 +18,7 @@ const Titre = niveau;
 
 <style>
   /* Images affichées en entier (affiches, photos d'origine), sans recadrage */
-  .activite img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--sable); }
+  .activite-img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--blanc); }
   .activite h2, .activite h3 { font-size: 1.25rem; margin: 0 0 0.5rem; }
   .activite a { color: inherit; text-decoration: none; }
   .activite a::after { content: ''; position: absolute; inset: 0; } /* toute la carte est cliquable */

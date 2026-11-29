@@ -80,12 +80,12 @@ const avecSommaire = sommaire.length > 1;
           <div class="carte"><div class="carte-corps">
             <h2>Nos activités</h2>
             <p>Pour plus de détails sur nos rencontres et nos activités :</p>
-            <p><a href={`mailto:${site.emailInfos}`}>{site.emailInfos}</a></p>
+            <p><a href={`mailto:${site.emailInfos}`} set:html={site.emailInfos.replace("@", "@<wbr>")} /></p>
           </div></div>
           <div class="carte"><div class="carte-corps">
             <h2>Questions sur l'adoption</h2>
             <p>Pour des informations concernant l'adoption :</p>
-            <p><a href={`mailto:${site.emailPermanence}`}>{site.emailPermanence}</a></p>
+            <p><a href={`mailto:${site.emailPermanence}`} set:html={site.emailPermanence.replace("@", "@<wbr>")} /></p>
           </div></div>
           <div class="carte"><div class="carte-corps">
             <h2>Ligne nationale d'écoute</h2>
@@ -134,12 +134,13 @@ const avecSommaire = sommaire.length > 1;
   .page-sommaire {
     /* Calé à gauche du conteneur : le sommaire est aligné sur le logo de l'en-tête */
     display: grid; grid-template-columns: 17rem minmax(0, 46rem); gap: 0 3rem; justify-content: start;
-    grid-template-areas: 'tete tete' 'sommaire corps';
+    /* Le titre est dans la colonne du texte, juste au-dessus de l'image ; le sommaire occupe toute la hauteur à gauche */
+    grid-template-areas: 'sommaire tete' 'sommaire corps';
   }
   .page-sommaire .page-tete { grid-area: tete; }
   .page-sommaire .page-corps { grid-area: corps; }
   .sommaire {
-    grid-area: sommaire; position: sticky; top: 9rem; align-self: start; max-height: calc(100vh - 10rem); overflow-y: auto;
+    grid-area: sommaire; position: sticky; top: 9rem; margin-top: clamp(2rem, 5vw, 3.5rem); /* aligné sur le titre */ align-self: start; max-height: calc(100vh - 10rem); overflow-y: auto;
     background: var(--sable); border-radius: var(--rayon); padding: 1rem 1.1rem; font-size: 0.92rem;
   }
   .sommaire summary { font-weight: 700; color: var(--bleu-fonce); cursor: pointer; list-style: none; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
@@ -155,7 +156,7 @@ const avecSommaire = sommaire.length > 1;
 
   @media (max-width: 900px) {
     .page-sommaire { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'tete' 'sommaire' 'corps'; }
-    .sommaire { position: static; max-height: none; margin-bottom: 1.5rem; }
+    .sommaire { position: static; max-height: none; margin: 0 0 1.5rem; }
     .sommaire summary { display: flex; justify-content: space-between; }
     .sommaire summary::after { content: '▾'; }
     .sommaire[open] summary::after { content: '▴'; }
@@ -166,7 +167,7 @@ const avecSommaire = sommaire.length > 1;
   .adhesion { background: var(--sable); border-radius: var(--rayon); padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
   .adhesion p { margin: 0 0 0.9rem; }
   .adhesion div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .contact-cartes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-bottom: 2rem; }
+  .contact-cartes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin-bottom: 2rem; }
   .contact-cartes h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
   .contact-cartes p { margin: 0 0 0.4rem; }
 </style>

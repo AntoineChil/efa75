@@ -4,7 +4,7 @@ description: "Une question sur l'adoption, nos rencontres ou votre adhésion ? L
 image: "/images/contact.jpg"
 ---
 
-## Vous venez d'obtenir votre agrément ?
+## Vous venez d'obtenir votre agrément ?
 
 Vous êtes adhérent et vous venez d'obtenir votre agrément ? Écrivez-nous, nous aimerions en parler. Tout commence !
 

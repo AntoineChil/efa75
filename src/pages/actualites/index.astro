@@ -8,12 +8,14 @@ const articles = await actualites();
 
 <Base titre="Actualités" description="Actualités de l'adoption et de l'association EFA 75." image="/images/actualites.jpg">
   <div class="conteneur">
+    <div class="tete-centree">
     <header class="page-tete">
       <p class="surtitre">Actualités</p>
       <h1>Les nouvelles de l'adoption</h1>
     </header>
     <img src="/images/actualites.jpg" alt="" class="bandeau" width="1400" height="933" />
     <p class="chapo">Informations sur l'adoption en France et à l'international, vie de l'association et de la fédération EFA.</p>
+    </div>
     <div class="grille">{articles.map((art) => <NewsCard article={art} />)}</div>
   </div>
 </Base>

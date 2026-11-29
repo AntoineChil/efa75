@@ -14,7 +14,7 @@ Parce qu'être parent adoptif est difficile, que cela s'apprend par l'échange a
 **Revue nationale publiée par Enfance & Familles d’Adoption** depuis près de 50 ans, Accueil est la seule revue en langue française spécialisée sur l’adoption. Une revue spécialisée, mais écrite dans un style clair, proposant témoignages et articles dans un format aéré où un graphisme créatif accompagne et prolonge les écrits.
 Vous trouverez dans cette revue des témoignages d’adoptés et d’adoptants, qui apportent un éclairage complémentaire et indispensable à des articles émanant de travailleurs sociaux, psychologues, psychanalystes, sociologues, juristes, écrivains, chercheurs. Outre l’intérêt qu’ils présentent pour les thématiques abordées dans la revue, ces témoignages – vos témoignages – permettent d’être au plus près des réalités et des questions de l’adoption vécue au quotidien. Novatrice, la revue apporte à ses lecteurs des informations, des analyses, des retours d’études, dans un style clair, qui n’ont bien souvent pas été abordés auparavant dans d’autres publications françaises.
 
-#### La dernière revue Accueil: 
+#### La dernière revue Accueil : 
 
 <img src="https://www.adoptionefa.org/wp-content/uploads/2025/10/216_couv-730x1030.jpg" alt="" class="alignleft" width="194" height="273" loading="lazy">
 
@@ -133,7 +133,7 @@ A l'âge de 33 ans, Sabine Menet découvre son adoption cachée. En bonne enquê
 
 Exclu des textes de lois et remplacé par " Remise de son enfant en vue d'adoption ", l'Abandon est honni dans nos sociétés occidentales. Quelles mères, quels couples pourraient revendiquer en public cette démarche, pourtant porteuse d'espoir ? Car sans Abandon, point d'Adoption. Utiliser le mot juste, Abandon, au lieu de la périphrase " accouchement sous X " qui, par ses termes mêmes, dit bien l'opprobre, telle est l'approche de Sophie Marinopoulos, psychologue clinicienne.   Nommer les deux parentalités, celle des parents de naissance comme celle des parents adoptifs, permet à chacun de demeurer Sujet. Reconnu dans son histoire singulière, l'enfant peut ainsi s'inscrire au sein d'une nouvelle filiation.
 
-## La parentalité adoptive:
+## La parentalité adoptive :
 
 <img src="/medias/2018/11/71aTTTSQA7L-226x300.jpg" alt="" class="alignnone" width="226" height="300" loading="lazy">**La normalité adoptive par Johanne Lemieux, préface du Dr Jean-François Chicoine:**
 
@@ -359,4 +359,3 @@ Voici la [bande-annonce du film.](https://www.youtube.com/watch?v=5ckwqQPZQag&t=
 
 Les DVD et Blu-Ray sont disponibles en magasins et sur les boutiques en ligneLa couleur de l’adoption
 Il vient de paraître au Québec, on attend impatiemment sa diffusion en France ! Ils sont nés au Pérou, en Bolivie, en Colombie, en Chine, au Vietnam, en Inde, en Roumanie, en Éthiopie, ou en Corée du Sud et ils sont arrivés au Québec âgés de quelques mois ou de quelques années. Ils ont aujourd’hui entre 6 et 43 ans et ont mis sur papier leur histoire et font entendre leur voix.
-Pour en savoir plus : http://www.lacouleurdeladoption.co

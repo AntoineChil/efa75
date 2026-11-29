@@ -60,7 +60,8 @@ const actif = (href: string) => courant === href || (href !== '/' && courant.sta
     font: inherit; font-weight: 500; font-size: 0.98rem; color: var(--encre); text-decoration: none;
     background: none; border: 0; cursor: pointer;
   }
-  .menu-lien:hover, .menu-lien.actif { color: var(--primaire); background: var(--creme); }
+  .menu-lien:hover, .menu-lien.actif { color: var(--primaire); background: var(--sable); }
+  .menu-lien.actif { box-shadow: inset 0 -3px 0 var(--jaune); }
   .menu-cta { margin-left: 0.5rem; }
   .menu-cta .bouton { padding: 0.6rem 1.2rem; }
 

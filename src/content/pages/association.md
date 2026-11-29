@@ -1,5 +1,5 @@
 ---
-titre: "Qui sommes-nous?"
+titre: "Qui sommes-nous ?"
 ancienneUrl: "/a-votre-service/"
 ---
 
@@ -14,18 +14,18 @@ L’association Enfance et Familles d’Adoption de Paris (EFA 75) regroupe prè
 
 Elle est gérée par un Conseil d'administration qui se réunit une fois par mois  afin notamment d'organiser et de planifier les actions. Il est soutenu par une équipe de bénévoles qui anime les activités.
 
-#### Quels sont nos objectifs?
+#### Quels sont nos objectifs ?
 
 EFA 75 a pour objectif d’agir en faveur de l’enfance délaissée pour que chaque enfant puisse grandir au sein d’une famille. Notre priorité est de défendre l’intérêt de l’enfant, en améliorant les conditions d’adoption, en informant les postulants et en assurant un soutien aux familles adoptantes en particulier à celles en difficultés.
 
-#### Qui peut s’inscrire à EFA 75 ?
+#### Qui peut s’inscrire à EFA 75 ?
 
 -   **Les familles (couples et célibataires)** qui ont accueilli **par adoption un ou plusieurs enfants** ;
 -   Les personnes ayant été **adoptées** ;
 -   Toute personne **qui désire adopter un enfant** ;
 -   Toute personne **qui s’intéresse à l’adoption** et à l’enfance privée de famille.
 
-#### Quelles sont nos activités ?
+#### Quelles sont nos activités ?
 
 Au sein d’EFA 75, pour **accompagner les candidats à l'adoption et les familles adoptantes,** l'équipe d'EFA Paris organise de nombreux évènements tout au long de l'année. Parce que dans cette grande aventure du chemin vers l'enfants, ainsi que pour éduquer au mieux nos enfants, le partage d'expérience et le contact avec des "pairs" sont essentiels
 
@@ -37,7 +37,7 @@ Au sein d’EFA 75, pour **accompagner les candidats à l'adoption et les famill
 -   des **groupes de parole de parents adoptifs** en fonction de l’âge des enfants se réunissant 5 fois par an (groupes 0-6 ans, 6-10 ans, pré-ados, ado1, ado2, jeunes adultes) ;
 -   un **groupe de parole** pour accompagner les **postulants** dans leur projet d’adoption et dans l’attente de leur enfant (3 à 4 fois par an).
 
-#### Quels sont nos liens avec les institutions départementales ?
+#### Quels sont nos liens avec les institutions départementales ?
 
 -   **EFA 75 est une association indépendante**.
 -   EFA 75 entretient des **liens étroits et réguliers** avec les services de la Direction de l’Action Sociale, de l’Enfance et de la Santé (**Bureau des Droits et de l'Adoption**) ainsi que la **Direction Départementale de la Cohésion Sociale (tuteur des pupilles de l’Etat)**.

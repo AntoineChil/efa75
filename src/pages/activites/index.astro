@@ -8,11 +8,13 @@ const liste = await activites();
 
 <Base titre="Nos activités" description="Réunions de témoignages, groupes de parole, formations et rencontres proposés par EFA 75.">
   <div class="conteneur">
+    <div class="tete-centree">
     <header class="page-tete">
       <p class="surtitre">Activités</p>
       <h1>Nos activités</h1>
       <p class="chapo">Tout au long de l'année, EFA 75 accompagne les candidats à l'adoption, les parents adoptifs et les personnes adoptées. Les dates précises de chaque rencontre sont dans l'<a href="/agenda/">agenda</a>.</p>
     </header>
+    </div>
 
     <div class="activites">{liste.map((a) => <ActiviteCard activite={a} niveau="h2" />)}</div>
   </div>

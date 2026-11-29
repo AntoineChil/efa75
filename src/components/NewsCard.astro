@@ -20,7 +20,7 @@ const extrait =
 ---
 
 <article class="carte">
-  {image && <img src={image} alt="" loading="lazy" class="actu-img" />}
+  {image ? <img src={image} alt="" loading="lazy" class="actu-img" /> : <div class="vignette-vide" aria-hidden="true"><img src="/images/logo-efa75.png" alt="" loading="lazy" /></div>}
   <div class="carte-corps">
     {categories[0] && <span class="etiquette">{categories[0]}</span>}
     <h3><a href={`/actualites/${article.id}/`}>{titre}</a></h3>
