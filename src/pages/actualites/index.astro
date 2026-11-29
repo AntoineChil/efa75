@@ -2,8 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import { actualites } from '../../lib/contenu';
+import { articlesEfa, PAGE_EFA } from '../../lib/flux-efa';
+import { fmtDateCourte } from '../../site';
 
 const articles = await actualites();
+const federation = await articlesEfa(6);
 ---
 
 <Base titre="Actualités" description="Actualités de l'adoption et de l'association EFA 75." image="/images/actualites.jpg">
@@ -16,10 +19,51 @@ const articles = await actualites();
     <img src="/images/actualites.jpg" alt="" class="bandeau" width="1400" height="933" />
     <p class="chapo">Informations sur l'adoption en France et à l'international, vie de l'association et de la fédération EFA.</p>
     </div>
-    <div class="grille">{articles.map((art) => <NewsCard article={art} />)}</div>
+
+    <section class="bloc">
+      <h2>Les actualités d'EFA 75</h2>
+      <div class="grille">{articles.map((art) => <NewsCard article={art} />)}</div>
+    </section>
   </div>
+
+  {
+    federation.length > 0 && (
+      <section class="federation" aria-labelledby="titre-federation">
+        <div class="conteneur">
+          <p class="surtitre">Sur adoptionefa.org</p>
+          <h2 id="titre-federation">Les actualités de la fédération EFA</h2>
+          <p class="intro">Les dernières publications de la fédération nationale Enfance & Familles d'Adoption. Chaque article s'ouvre sur le site de la fédération.</p>
+          <ul class="grille liste-efa">
+            {federation.map((a) => (
+              <li class="carte efa">
+                <div class="carte-corps">
+                  <p class="meta"><time datetime={a.date}>{fmtDateCourte(a.date)}</time></p>
+                  <h3><a href={a.lien} target="_blank" rel="noopener">{a.titre}<span class="visuellement-cache"> (site de la fédération, nouvel onglet)</span></a></h3>
+                  {a.extrait && <p class="extrait">{a.extrait}</p>}
+                  <span class="source">adoptionefa.org ↗</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="tout"><a href={PAGE_EFA} target="_blank" rel="noopener">Toutes les actualités de la fédération →</a></p>
+        </div>
+      </section>
+    )
+  }
 </Base>
 
 <style>
-  .grille { margin-bottom: 4rem; }
+  .bloc { margin-bottom: 4rem; }
+  .bloc h2, .federation h2 { margin: 0 0 1.25rem; }
+
+  /* Fédération : bandeau de couleur distinct pour bien séparer ces articles des nôtres */
+  .federation { background: var(--sable); padding: 3.5rem 0 4rem; }
+  .federation h2 { margin-bottom: 0.5rem; }
+  .intro { color: var(--gris); margin: 0 0 1.5rem; max-width: 42rem; }
+  .liste-efa { list-style: none; margin: 0; padding: 0; }
+  .efa { border-top: 4px solid var(--primaire); }
+  .efa h3 { font-size: 1.05rem; margin: 0.35rem 0 0.5rem; }
+  .extrait { margin: 0 0 0.75rem; font-size: 0.92rem; color: var(--gris); }
+  .source { font-size: 0.82rem; font-weight: 600; color: var(--primaire); }
+  .tout { margin: 1.5rem 0 0; }
 </style>

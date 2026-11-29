@@ -8,13 +8,26 @@ export type Lieu = { id: string; nom: string; adresse?: string; codePostal?: str
 export const getLieu = (id?: string): Lieu | undefined => (id ? (lieux.lieux as Lieu[]).find((l) => l.id === id) : undefined);
 
 export const nav = [
-  { label: "L'association", href: '/association/' },
-  { label: "L'adoption", href: '/adoption/' },
-  { label: 'Bibliographie', href: '/bibliographie/' },
-  { label: 'Liens utiles', href: '/liens-utiles/' },
-  { label: 'Activités', href: '/activites/' },
-  { label: 'Agenda', href: '/agenda/' },
+  // Un clic sur une rubrique ouvre sa page ; le sous-menu s'affiche au survol (ordinateur) ou en dessous (mobile)
+  {
+    label: "L'association",
+    href: '/association/',
+    items: [
+      { label: 'Qui sommes-nous ?', href: '/association/' },
+      { label: 'Nos activités', href: '/activites/' },
+    ],
+  },
+  {
+    label: "L'adoption",
+    href: '/adoption/',
+    items: [
+      { label: 'La démarche', href: '/adoption/' },
+      { label: 'Liens utiles', href: '/liens-utiles/' },
+      { label: 'Bibliographie', href: '/bibliographie/' },
+    ],
+  },
   { label: 'Actualités', href: '/actualites/' },
+  { label: 'Agenda', href: '/agenda/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
