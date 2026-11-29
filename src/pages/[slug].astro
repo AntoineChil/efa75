@@ -31,7 +31,7 @@ const avecSommaire = sommaire.length > 1;
   <div class:list={[avecSommaire ? 'conteneur page-sommaire' : 'etroit']}>
     <header class="page-tete">
       <h1>{d.titre}</h1>
-      {d.description && <p class="chapo">{d.description}</p>}
+      {d.description && !d.image && <p class="chapo">{d.description}</p>}
     </header>
 
     {
@@ -60,6 +60,7 @@ const avecSommaire = sommaire.length > 1;
 
     <div class="page-corps">
     {d.image && <img src={d.image} alt="" class="bandeau" />}
+    {d.description && d.image && <p class="chapo">{d.description}</p>}
 
     {
       page.id === 'adherer' && (

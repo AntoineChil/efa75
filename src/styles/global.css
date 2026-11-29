@@ -140,8 +140,9 @@ h4 { font-size: 1.1rem; margin: 1.5rem 0 0.4rem; }
 
 /* ---------- En-tête de page ---------- */
 .page-tete { padding-block: clamp(2rem, 5vw, 3.5rem) 1.5rem; }
-.page-tete .chapo { font-size: 1.15rem; color: var(--gris); max-width: 42rem; margin: 0; }
-.bandeau { max-width: 100%; height: auto; border-radius: var(--rayon); display: block; margin-bottom: 2rem; }
-.entete-image { max-width: min(100%, 46rem); }
+.page-tete .chapo, .bandeau + .chapo { font-size: 1.15rem; color: var(--gris); max-width: 42rem; margin: 0; }
+.bandeau + .chapo { margin-bottom: 2rem; }
+/* Image d'en-tête : même format que les bandeaux des pages éditoriales (≈ 760 × 370) */
+.bandeau { display: block; width: 100%; max-width: 760px; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 6px; margin: 1.25rem 0 2rem; }
 .fil { font-size: 0.9rem; color: var(--gris); margin-bottom: 0.75rem; }
 .fil a { color: var(--gris); }
