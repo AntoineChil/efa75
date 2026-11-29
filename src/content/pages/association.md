@@ -1,7 +1,11 @@
 ---
-titre: "Qui sommes-nous ?"
+titre: Qui sommes-nous ?
+description: ''
 seo: "EFA 75, association parisienne d'Enfance & Familles d'Adoption : nos objectifs, qui peut nous rejoindre et nos activités pour les familles adoptives."
-ancienneUrl: "/a-votre-service/"
+sommaire: false
+chiffres: []
+image: ''
+ancienneUrl: /a-votre-service/
 ---
 
 <img src="/medias/2018/10/Qui-sommes-nous-2.png" alt="" class="alignnone" width="763" height="367" loading="lazy">
@@ -21,7 +25,7 @@ EFA 75 a pour objectif d’agir en faveur de l’enfance délaissée pour que ch
 
 #### Qui peut s’inscrire à EFA 75 ?
 
--   **Les familles (couples et célibataires)** qui ont accueilli **par adoption un ou plusieurs enfants** ;
+-   **Les familles (couples et célibataires)** qui ont accueilli **par adoption un ou plusieurs enfants**;
 -   Les personnes ayant été **adoptées** ;
 -   Toute personne **qui désire adopter un enfant** ;
 -   Toute personne **qui s’intéresse à l’adoption** et à l’enfance privée de famille.
@@ -57,4 +61,4 @@ Par la signature du contrat d'engagement républicain des associations et fondat
 6.  Respect de la dignité de la personne humaine
 7.  Respect des symboles de la république.
 
-Le texte complet est à votre disposition en cliquant **[ICI](/medias/2022/07/Contrat-dengagement-r%C3%A9publicain-1.pdf).**
+Le texte complet est à votre disposition en cliquant [**ICI**](/medias/2022/07/Contrat-dengagement-r%C3%A9publicain-1.pdf)**.**
