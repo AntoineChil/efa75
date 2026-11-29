@@ -1,8 +1,16 @@
 ---
-titre: "Réunions de témoignages destinées aux postulants"
+titre: Réunions de préparation à la parentalité adoptive
 ordre: 2
-resume: "Écouter de tout nouveaux parents raconter leur chemin vers l'adoption, échanger entre postulants et avec l'équipe EFA 75."
-image: "/medias/2018/10/Postulants-2-300x253.jpg"
+resume: Écouter de tout nouveaux parents raconter leur chemin vers l'adoption, échanger entre postulants et avec l'équipe EFA 75.
+image: /medias/2018/10/Postulants-2-300x253.jpg
+dates:
+  - date: 2027-03-09
+    dateFin: 2027-03-09
+    heureDebut: '20:30'
+    heureFin: ''
+    lieu: ''
+    inscription: aucune
+    lienInscription: ''
 ---
 
 **<img src="/medias/2018/10/Postulants-2-300x253.jpg" alt="" class="alignleft" width="227" height="191" loading="lazy">**
