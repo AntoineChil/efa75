@@ -1,6 +1,7 @@
 ---
 titre: "Nous contacter"
 description: "Une question sur l'adoption, nos rencontres ou votre adhésion ? Les bénévoles d'EFA 75 vous répondent."
+image: "/images/contact.jpg"
 ---
 
 ## Vous venez d'obtenir votre agrément ?

@@ -7,13 +7,14 @@ const { aVenir, passes } = await evenements();
 const categories = [...new Set(aVenir.map((e) => e.data.categorie).filter(Boolean))] as string[];
 ---
 
-<Base titre="Agenda des rencontres" description="Réunions d'information, témoignages, groupes de parole et rencontres familiales organisés par EFA 75 à Paris.">
+<Base titre="Agenda des rencontres" description="Réunions d'information, témoignages, groupes de parole et rencontres familiales organisés par EFA 75 à Paris." image="/images/agenda.jpg">
   <div class="conteneur">
     <header class="page-tete">
       <p class="surtitre">Agenda</p>
       <h1>Nos prochaines rencontres</h1>
       <p class="chapo">Réunions d'information pour les postulants, soirées témoignages, groupes de parole et moments festifs en famille : retrouvez tous les rendez-vous d'EFA 75.</p>
     </header>
+    <img src="/images/agenda.jpg" alt="" class="bandeau entete-image" width="1400" height="788" />
 
     {
       categories.length > 1 && (
