@@ -141,6 +141,19 @@ Pour faire ressortir une information, utilisez le bouton **Encadré** (icône �
 Pour modifier un encadré, cliquez dessus ; pour le supprimer, utilisez son bouton de suppression.
 N'abusez pas des encadrés : un ou deux par page suffisent, sinon plus rien ne ressort.
 
+### Mettre une image à côté du texte : le bouton « Image à côté du texte »
+
+Le bouton **image** habituel place l'image seule, le texte reprend en dessous.
+Pour que le texte **entoure** l'image (image à droite, texte à gauche, ou l'inverse) :
+
+1. Placez le curseur **juste avant le paragraphe** qui doit entourer l'image, puis cliquez sur **Image à côté du texte** dans la barre d'outils (ou dans le menu **+**).
+2. Choisissez l'**image**, sa **position** (à droite ou à gauche du texte) et sa **taille** (petite, moyenne ou grande).
+3. Ajoutez une courte **description** de l'image (utile aux personnes malvoyantes).
+
+Le texte qui suit s'enroule autour de l'image ; un nouveau titre repart toujours en dessous.
+Sur téléphone, l'image s'affiche au-dessus du texte, en pleine largeur.
+Pour la modifier, cliquez dessus.
+
 ### Images et documents
 
 - **Images** : de préférence en format paysage. Inutile de les réduire vous-même : à l'envoi, elles sont **automatiquement allégées** (1600 px de large au maximum, format WebP). Décrivez l'image dans le champ « texte alternatif » (utile aux personnes malvoyantes).

@@ -114,6 +114,16 @@ h4 { font-size: 1.1rem; margin: 1.5rem 0 0.4rem; }
 .prose .alignright { float: right; margin: 0.35rem 0 1rem 1.5rem; }
 .prose .aligncenter { display: block; margin: 1.25rem auto; }
 .prose h2, .prose h3 { clear: both; }
+/* Bouton « Image à côté du texte » de l'admin (public/admin/image-habillage.js) */
+.prose img.habillage { width: 40%; height: auto; }
+.prose img.habillage + p { margin-top: 0; }
+.prose .habillage-droite { float: right; margin: 0.3rem 0 1rem 1.5rem; }
+.prose .habillage-gauche { float: left; margin: 0.3rem 1.5rem 1rem 0; }
+.prose img.habillage-petite { width: 30%; }
+.prose img.habillage-grande { width: 50%; }
+@media (max-width: 560px) {
+  .prose img.habillage { float: none; display: block; width: 100%; margin: 1rem 0; }
+}
 @media (max-width: 560px) {
   /* Petits écrans : les grandes images flottantes passent au-dessus du texte */
   .prose .alignleft[width], .prose .alignright[width] { max-width: 45%; }
