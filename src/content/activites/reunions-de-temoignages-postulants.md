@@ -5,7 +5,7 @@ resume: Écouter de tout nouveaux parents raconter leur chemin vers l'adoption, 
 image: /medias/2018/10/Postulants-2-300x253.jpg
 dates:
   - date: 2027-03-09
-    dateFin: 2027-03-09
+    dateFin: ''
     heureDebut: '20:30'
     heureFin: ''
     lieu: ''
