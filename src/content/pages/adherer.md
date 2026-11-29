@@ -1,11 +1,14 @@
 ---
-titre: "Adhérer"
+titre: Adhérer
+description: ''
 seo: "Adhérez à EFA 75 en ligne : rencontres, groupes de parole, revue Accueil et soutien d'un réseau de familles adoptives à Paris."
-ancienneUrl: "/adherer/"
-image: "/medias/2018/10/colored-pencils-374127_1280.jpg"
+sommaire: false
+chiffres: []
+image: /medias/2018/10/colored-pencils-374127_1280.jpg
+ancienneUrl: /adherer/
 ---
 
-En adhérant à Enfance & Familles d’Adoption de Paris, vous rejoignez les 300 familles adoptives du département qui participent à la vie de notre mouvement et, bien au-delà, vous entrez dans le cercle des 8 000 familles et adoptés majeurs répartis en France au sein des 92 associations départementales affiliées à la fédération Enfance & Familles d’Adoption.
+En adhérant à Enfance & Familles d’Adoption de Paris, vous rejoignez les 200 familles adoptives du département qui participent à la vie de notre mouvement et, bien au-delà, vous entrez dans le cercle des 8 000 familles et adoptés majeurs répartis en France au sein des 88 associations départementales affiliées à la fédération Enfance & Familles d’Adoption.
 
 ## Pour quelle utilité ?
 
@@ -35,13 +38,11 @@ Le solde restant à notre association départementale est consacré aux moyens n
 
 **Votre adhésion est importante pour la représentativité et la légitimité de notre mouvement**.  Une fédération forte de plus de 8 000 familles est entendue au sein des instances traitant de l’adoption. Votre voix s’ajoute à toutes les autres afin de témoigner du vécu des familles adoptives et des adoptés et défendre au mieux l’intérêt supérieur de l’enfant et son droit à avoir une famille.
 
-L'adhésion des nouveaux pour 2024  sera ouverte à compter du 1 novembre 2023. Pour les ré-adhésions 2024, merci d'attendre le 1 janvier. En effet, l'adhésion est calendaire même si elle débute en fin de l'année précédente pour les nouveaux. Par contre, votre abonnement à Accueil est de date à date c'est à dire qu'il se cale sur la date de votre (ré)adhésion.
+L'adhésion des nouveaux pour 2027 sera ouverte à compter du 1 novembre 2026. Pour les ré-adhésions 2027, merci d'attendre le 1 janvier. En effet, l'adhésion est calendaire même si elle débute en fin de l'année précédente pour les nouveaux. Par contre, votre abonnement à Accueil est de date à date c'est à dire qu'il se cale sur la date de votre (ré)adhésion.
 
                            <img src="/medias/2018/10/adh%C3%A9sion-en-ligne-1.jpg" alt="" class="alignleft" width="333" height="106" loading="lazy">
 
-[**Première Adhésion  pour 2027**](https://www.helloasso.com/associations/efa-paris/adhesions/adhesion-2027)     [**Ré-adhésion**](https://www.helloasso.com/associations/efa-paris/adhesions/re-adhesion-2026)
-
- 
+**[Première Adhésion  pour 2027](https://www.helloasso.com/associations/efa-paris/adhesions/adhesion-2027)**     **[Ré-adhésion](https://www.helloasso.com/associations/efa-paris/adhesions/re-adhesion-2026)**
 
 ## Que faisons-nous de vos données personnelles ?
 
