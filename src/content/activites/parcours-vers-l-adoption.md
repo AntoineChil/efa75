@@ -1,7 +1,9 @@
 ---
-titre: "Les parcours vers l'adoption"
-ordre: 4
+titre: Les parcours vers l'adoption
+ordre: 5
 resume: "Deux formations en visio pour les candidats : se préparer à l'adoption, puis affiner son projet après l'agrément."
+image: ''
+dates: []
 ---
 
 Les stages en direction des candidats à l'adoption s'inscrivent dans un contexte d'adoption nationale ou internationale de plus en plus complexe. Ils abordent les spécificités du dispositif français et de la culture française en matière d'adoption.
