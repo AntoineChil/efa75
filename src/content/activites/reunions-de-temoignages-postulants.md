@@ -2,10 +2,10 @@
 titre: Réunions de préparation à la parentalité adoptive
 ordre: 3
 resume: Écouter de tout nouveaux parents raconter leur chemin vers l'adoption, échanger entre postulants et avec l'équipe EFA 75.
-image: ''
+image: /medias/uploads/Portrait familial chaleureux sur canapé.webp
+dates: []
 ---
 
-**<img src="/medias/2018/10/Postulants-2-300x253.jpg" alt="" class="alignleft" width="227" height="191" loading="lazy">**
 
 Les réunions de témoignage à destination des postulants sont l'occasion pour les candidats à l'adoption **d'écouter le vécu de tout nouveaux parents** sur le chemin de l'adoption. Il partageront avec vous, leurs doutes, leurs espoirs, leurs coups de blues et leur joie lorsque le coup de fil magique est arrivé.
 
