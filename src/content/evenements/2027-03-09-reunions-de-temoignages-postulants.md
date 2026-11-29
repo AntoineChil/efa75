@@ -8,7 +8,7 @@ lieu: ''
 categorie: Activité
 inscription: aucune
 lienInscription: ''
-image: /medias/uploads/kids-cropped.webp
+image: /medias/uploads/Portrait familial chaleureux sur canapé.webp
 activite: reunions-de-temoignages-postulants
 ---
 
