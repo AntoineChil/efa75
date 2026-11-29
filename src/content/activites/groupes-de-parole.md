@@ -1,8 +1,9 @@
 ---
 titre: "Les groupes de parole : c'est le moment de vous inscrire"
-ordre: 3
-resume: "Des groupes de 12 parents animés par des psychologues, pour les postulants et pour les parents, du petit enfant au jeune adulte."
-image: "/medias/2018/10/photo-Groupe-de-paroles-300x117.jpg"
+ordre: 4
+resume: Des groupes de 12 parents animés par des psychologues, pour les postulants et pour les parents, du petit enfant au jeune adulte.
+image: /medias/2018/10/photo-Groupe-de-paroles-300x117.jpg
+dates: []
 ---
 
 Ces groupes sont **réservés aux adhérents d'EFA75** inscrits  (12 parents par groupe). Ils sont ouverts **aux postulants** qui souhaitent échanger sur leurs difficultés ou se préparer à la parentalité adoptive ou **aux parents** qui souhaitent partager l'exercice de la parentalité adoptive et échanger sur les bonnes pratiques. Ces groupes de parole se tiennent dans un cadre bienveillant, sans jugement et en toute confidentialité. Une participation de 25€ est demandée pour une inscription jusqu'en juin.
