@@ -21,9 +21,7 @@ Ces réunions sont également l'occasion d'échanger entre postulants, de faire 
 
 Ces réunions sont une excellente façon de se préparer à la parentalité adoptive.
 
-##### La  prochaine réunion se tiendra le 24 novembre.
-
-Nous accueillerons un couple ayant adopté une petite fille, bébé pupille il y a un an.
+##### La  prochaine réunion se tiendra le 9 mars 2027.
 
 Cette réunion de préparation à la parentalité adoptive est aussi l'occasion de faire un point sur l'actualité de l'adoption, les évolutions juridiques ou sociétales, les relations avec les institutions et d'accueillir toutes les questions que se posent les candidats à l'adoption.
 
