@@ -3,10 +3,9 @@ titre: "L'Agence française de l'adoption (AFA) vous accompagne"
 date: "2026-11-24"
 dateIncertaine: true
 categories: ["Adoption en France"]
-image: "/medias/2018/10/Logo-AFA.jpg"
+image: "/images/afa-agence-francaise-adoption.jpg"
 ---
 
-<img src="/medias/2018/10/Logo-AFA.jpg" alt="" class="alignright" width="205" height="65" loading="lazy">
 
 **L'AFA vous accompagne dans votre projet d'adoption et met en place différentes formations:**
 

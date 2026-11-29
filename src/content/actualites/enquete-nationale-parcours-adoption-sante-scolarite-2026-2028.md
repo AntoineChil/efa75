@@ -2,13 +2,12 @@
 titre: "Enquête nationale EFA « Parcours Adoption, Santé, Scolarité 2026-2028 »"
 date: "2026-09-14"
 categories: ["Fédération EFA"]
-image: "/medias/2026/09/Capture-d%C3%A9cran-2026-09-19-173819.png"
+image: "/images/enquete-2026-2028.jpg"
 resume: "Du 14 septembre 2026 au 31 janvier 2027, la fédération EFA interroge les familles adoptives sur la santé, la scolarité et les origines des personnes adoptées et de leur fratrie."
 ---
 
 **« Parcours Adoption, Santé, Scolarité 2026-2028 »** **du 14 septembre 2026 au 31 janvier 2027.**
 
-<img src="/medias/2026/09/Capture-d%C3%A9cran-2026-09-19-173819.png" alt="" class="alignleft" width="144" height="142" loading="lazy">
 
 Onze ans après la précédente sur [le devenir des jeunes ayant grandi dans une famille adoptive](https://www.adoptionefa.org/boutique/etude-le-devenir-des-jeunes-ayant-grandi-dans-une-famille-adoptive/) [2](https://www.adoptionefa.org/efa-qui-sommes-nous/enquete-parcours-adoption-sante-scolarite-2/#efa-5) cette nouvelle enquête portera **un regard croisé** des familles adoptives sur le parcours des personnes adoptées et de leur fratrie adoptive en particulier **sur leur santé, leur scolarité, leurs origines, leur vie sociale et conditions de vie.**
 
