@@ -24,27 +24,13 @@ const actif = (href: string) => courant === href || (href !== '/' && courant.sta
     <nav id="menu-principal" class="menu" aria-label="Navigation principale">
       <ul>
         {
-          nav.map((entree) =>
-            'items' in entree && entree.items ? (
-              <li class="a-sous-menu">
-                <button class:list={['menu-lien', { actif: entree.items.some((i) => actif(i.href)) }]} aria-expanded="false">
-                  {entree.label}
-                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
-                </button>
-                <ul class="sous-menu">
-                  {entree.items.map((i) => (
-                    <li><a href={i.href} aria-current={actif(i.href) ? 'page' : undefined}>{i.label}</a></li>
-                  ))}
-                </ul>
-              </li>
-            ) : (
-              <li>
-                <a class:list={['menu-lien', { actif: actif(entree.href!) }]} href={entree.href} aria-current={actif(entree.href!) ? 'page' : undefined}>
-                  {entree.label}
-                </a>
-              </li>
-            ),
-          )
+          nav.map((entree) => (
+            <li>
+              <a class:list={['menu-lien', { actif: actif(entree.href) }]} href={entree.href} aria-current={actif(entree.href) ? 'page' : undefined}>
+                {entree.label}
+              </a>
+            </li>
+          ))
         }
         <li class="menu-cta"><a class="bouton jaune" href="/adherer/">Adhérer</a></li>
       </ul>
@@ -59,20 +45,6 @@ const actif = (href: string) => courant === href || (href !== '/' && courant.sta
     const ouvert = burger.getAttribute('aria-expanded') === 'true';
     burger.setAttribute('aria-expanded', String(!ouvert));
     menu.classList.toggle('ouvert', !ouvert);
-  });
-  const sousMenus = document.querySelectorAll<HTMLButtonElement>('.a-sous-menu > button');
-  sousMenus.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const ouvert = btn.getAttribute('aria-expanded') === 'true';
-      sousMenus.forEach((b) => b.setAttribute('aria-expanded', 'false'));
-      btn.setAttribute('aria-expanded', String(!ouvert));
-    });
-  });
-  document.addEventListener('click', (e) => {
-    if (!(e.target as Element).closest('.a-sous-menu')) sousMenus.forEach((b) => b.setAttribute('aria-expanded', 'false'));
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') sousMenus.forEach((b) => b.setAttribute('aria-expanded', 'false'));
   });
 </script>
 
@@ -89,16 +61,6 @@ const actif = (href: string) => courant === href || (href !== '/' && courant.sta
     background: none; border: 0; cursor: pointer;
   }
   .menu-lien:hover, .menu-lien.actif { color: var(--primaire); background: var(--creme); }
-  .menu-lien svg { transition: transform 0.15s; }
-  .menu-lien[aria-expanded='true'] svg { transform: rotate(180deg); }
-  .a-sous-menu { position: relative; }
-  .sous-menu {
-    list-style: none; margin: 0; padding: 0.4rem; position: absolute; top: calc(100% + 0.3rem); left: 0; min-width: 15rem;
-    background: var(--blanc); border-radius: 12px; box-shadow: var(--ombre); border: 1px solid var(--sable-fonce); display: none;
-  }
-  .menu-lien[aria-expanded='true'] + .sous-menu { display: block; }
-  .sous-menu a { display: block; padding: 0.55rem 0.8rem; border-radius: 8px; text-decoration: none; color: var(--encre); }
-  .sous-menu a:hover, .sous-menu a[aria-current] { background: var(--sable); color: var(--primaire-fonce); }
   .menu-cta { margin-left: 0.5rem; }
   .menu-cta .bouton { padding: 0.6rem 1.2rem; }
 
@@ -121,7 +83,6 @@ const actif = (href: string) => courant === href || (href !== '/' && courant.sta
     .menu.ouvert { display: block; }
     .menu > ul { flex-direction: column; align-items: stretch; padding: 0.75rem 1.25rem 1.25rem; gap: 0; }
     .menu-lien { width: 100%; justify-content: space-between; padding: 0.85rem 0.5rem; font-size: 1.05rem; border-bottom: 1px solid var(--sable); border-radius: 0; }
-    .sous-menu { position: static; box-shadow: none; border: 0; padding: 0 0 0.5rem 0.75rem; min-width: 0; }
     .menu-cta { margin: 1rem 0 0; }
     .menu-cta .bouton { width: 100%; justify-content: center; }
   }

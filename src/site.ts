@@ -8,20 +8,9 @@ export type Lieu = { id: string; nom: string; adresse?: string; codePostal?: str
 export const getLieu = (id?: string): Lieu | undefined => (id ? (lieux.lieux as Lieu[]).find((l) => l.id === id) : undefined);
 
 export const nav = [
-  {
-    label: "L'association",
-    items: [
-      { label: 'Qui sommes-nous ?', href: '/association/' },
-      { label: 'Adhérer', href: '/adherer/' },
-    ],
-  },
-  {
-    label: "L'adoption",
-    items: [
-      { label: "S'informer sur l'adoption", href: '/adoption/' },
-      { label: 'Bibliographie', href: '/bibliographie/' },
-    ],
-  },
+  { label: "L'association", href: '/association/' },
+  { label: "L'adoption", href: '/adoption/' },
+  { label: 'Bibliographie', href: '/bibliographie/' },
   { label: 'Liens utiles', href: '/liens-utiles/' },
   { label: 'Activités', href: '/activites/' },
   { label: 'Agenda', href: '/agenda/' },
