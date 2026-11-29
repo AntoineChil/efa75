@@ -141,7 +141,6 @@ collections:
       - { name: titre, label: Titre, widget: string }
       - { name: description, label: "Chapô / description courte (page accueil : texte d'introduction de « Qui sommes-nous »)", widget: text, required: false }
       - { name: seo, label: "Description pour Google (150 caractères environ, non affichée sur la page)", widget: text, required: false }
-      - { name: image, label: "Image d'en-tête (affichée sous le titre)", widget: image, required: false }
       - { name: sommaire, label: Afficher un sommaire sur le côté (liens vers les titres), widget: boolean, default: false, required: false }
       - name: chiffres
         label: Chiffres clés (page accueil uniquement)
@@ -152,7 +151,7 @@ collections:
         fields:
           - { name: valeur, label: 'Chiffre (ex. 1953)', widget: string }
           - { name: libelle, label: 'Libellé (ex. création du mouvement EFA)', widget: string }
-      - { name: image, label: Image de bandeau, widget: image, required: false }
+      - { name: image, label: "Image d'en-tête (affichée sous le titre)", widget: image, required: false }
       - { name: body, label: Contenu, widget: markdown }
 
   # ---------------------------------------------------------------- Réglages
