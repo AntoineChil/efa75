@@ -2,7 +2,7 @@
 titre: La galette est de retour
 ordre: 2
 resume: ''
-image: /medias/uploads/galette.png
+image: /medias/uploads/galette.jpg
 ---
 
 
