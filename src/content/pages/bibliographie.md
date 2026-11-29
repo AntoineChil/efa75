@@ -25,7 +25,7 @@ Vous trouverez dans cette revue des témoignages d’adoptés et d’adoptants, 
 
 <img src="/medias/uploads/220_couv_accueil--730x1030%20v2.webp" alt="" class="habillage habillage-gauche habillage-petite" loading="lazy" />
 
-#### Retrouvailles. 
+**Retrouvailles.** 
 
 Les retrouvailles, quand elles ont lieu, constituent un moment singulier, souvent chargé d’attentes, d’émotions et d’incertitudes. Elles peuvent être espérées de longue date, redoutées, idéalisées, ou survenir de manière plus inattendue.
 
