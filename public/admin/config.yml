@@ -18,6 +18,17 @@ logo_url: /images/logo-efa75.png
 media_folder: public/medias/uploads
 public_folder: /medias/uploads
 
+# Les images envoyées sont réduites et converties en WebP dans le navigateur, avant l'envoi
+# (https://sveltiacms.app/docs/media, « Image Optimization »)
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1600
+        height: 1600
+
 collections:
   # ---------------------------------------------------------------- Agenda
   - name: evenements
@@ -103,6 +114,37 @@ collections:
       - { name: ordre, label: Ordre d'affichage (1 = en premier), widget: number, value_type: int, default: 10 }
       - { name: resume, label: Résumé (affiché sur la page Activités), widget: text, required: false }
       - { name: image, label: Image, widget: image, required: false }
+      - name: dates
+        label: Dates dans l'agenda
+        label_singular: date
+        hint: Chaque date ajoutée ici apparaît automatiquement dans l'Agenda (titre, image et description de l'activité), puis passe dans les archives une fois passée.
+        widget: list
+        required: false
+        summary: '{{fields.date}} {{fields.heureDebut}}'
+        fields:
+          - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false }
+          - { name: dateFin, label: Date de fin (si plusieurs jours), widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, required: false }
+          - { name: heureDebut, label: Heure de début (ex. 15:00), widget: string, required: false, pattern: ['^\d{2}:\d{2}$', 'Format HH:MM, par exemple 15:00'] }
+          - { name: heureFin, label: Heure de fin (ex. 17:00), widget: string, required: false, pattern: ['^\d{2}:\d{2}$', 'Format HH:MM, par exemple 17:00'] }
+          - name: lieu
+            label: Lieu
+            hint: Le lieu n'existe pas encore ? Ajoutez-le dans « Réglages > Lieux ».
+            widget: relation
+            collection: reglages
+            file: lieux
+            search_fields: ['lieux.*.nom']
+            value_field: 'lieux.*.id'
+            display_fields: ['lieux.*.nom']
+            required: false
+          - name: inscription
+            label: Inscription
+            widget: select
+            default: aucune
+            options:
+              - { label: "Pas d'inscription", value: aucune }
+              - { label: 'Gratuite – lien Google Form', value: gratuite }
+              - { label: 'Payante – lien HelloAsso', value: payante }
+          - { name: lienInscription, label: Lien d'inscription, widget: string, required: false, pattern: ['^https://', "L'adresse doit commencer par https://"] }
       - { name: body, label: Description, widget: markdown }
 
   # ---------------------------------------------------------------- Actualités

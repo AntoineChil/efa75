@@ -65,6 +65,23 @@ const activites = defineCollection({
     ordre: z.preprocess(sansVide, z.number().default(99)),
     resume: optionnel(z.string()),
     image: optionnel(z.string()),
+    // Dates de l'activité : chacune apparaît automatiquement dans l'agenda (voir lib/contenu.ts)
+    dates: z.preprocess(
+      sansVide,
+      z
+        .array(
+          z.object({
+            date: dateStr,
+            dateFin: optionnel(dateStr),
+            heureDebut: optionnel(heure),
+            heureFin: optionnel(heure),
+            lieu: optionnel(z.string()),
+            inscription: z.preprocess(sansVide, z.enum(['aucune', 'gratuite', 'payante']).default('aucune')),
+            lienInscription: optionnel(z.url()),
+          }),
+        )
+        .default([]),
+    ),
   }),
 });
 

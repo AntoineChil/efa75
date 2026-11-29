@@ -3,6 +3,11 @@ titre: La galette est de retour
 ordre: 2
 resume: ''
 image: /medias/uploads/galette.jpg
+dates:
+  - date: 2027-01-17
+    heureDebut: "15:00"
+    heureFin: "17:00"
+    inscription: aucune
 ---
 
 

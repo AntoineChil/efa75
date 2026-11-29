@@ -1,14 +1,15 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { evenements } from '../../lib/contenu';
 import Base from '../../layouts/Base.astro';
 import Inscription from '../../components/Inscription.astro';
 import { getLieu, fmtDate, fmtHeure, todayIso } from '../../site';
 
 export async function getStaticPaths() {
-  return (await getCollection('evenements')).map((ev) => ({ params: { id: ev.id }, props: { ev } }));
+  return (await evenements()).tous.map((ev) => ({ params: { id: ev.id }, props: { ev } }));
 }
 const { ev } = Astro.props;
-const { Content } = await render(ev);
+const { Content } = await render(ev.source);
 const d = ev.data;
 const lieu = getLieu(d.lieu);
 const passe = (d.dateFin ?? d.date) < todayIso();
@@ -61,6 +62,7 @@ const carte = lieu
           }
         </dl>
         <Inscription type={d.inscription} lien={d.lienInscription} passe={passe} />
+        {ev.activite && <p class="ev-activite"><a href={`/activites/${ev.activite.id}/`}>Voir l'activité et ses autres dates →</a></p>}
       </aside>
     </div>
   </div>
@@ -73,6 +75,7 @@ const carte = lieu
   dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--primaire); }
   dd { margin: 0.15rem 0 1rem; }
   dd:last-child { margin-bottom: 0; }
+  .ev-activite { margin: 0; font-weight: 600; }
   dd::first-letter { text-transform: uppercase; }
   @media (max-width: 860px) {
     .ev-mise-en-page { grid-template-columns: 1fr; }

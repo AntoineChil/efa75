@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import { evenements } from '../../lib/contenu';
 
 export async function getStaticPaths() {
   return (await getCollection('activites')).map((activite) => ({ params: { id: activite.id }, props: { activite } }));
@@ -8,6 +10,8 @@ export async function getStaticPaths() {
 const { activite } = Astro.props;
 const { Content } = await render(activite);
 const d = activite.data;
+// Prochaines dates de cette activité (saisies dans « Dates dans l'agenda »)
+const prochaines = (await evenements()).aVenir.filter((e) => e.activite?.id === activite.id);
 ---
 
 <Base titre={d.titre} description={d.resume} image={d.image}>
@@ -18,10 +22,26 @@ const d = activite.data;
       {d.resume && <p class="chapo">{d.resume}</p>}
     </header>
     <div class="prose"><Content /></div>
+    {
+      prochaines.length > 0 && (
+        <section class="dates liste-a-venir">
+          <h2>Prochaines dates</h2>
+          <div class="grille">{prochaines.map((ev) => <div data-fin={ev.data.dateFin ?? ev.data.date}><EventCard ev={ev} /></div>)}</div>
+        </section>
+      )
+    }
     <p class="retour"><a href="/activites/">← Toutes nos activités</a> · <a href="/agenda/">Voir l'agenda</a></p>
   </article>
 </Base>
 
 <style>
   .retour { margin: 3rem 0 4rem; }
+  .dates { margin-top: 2.5rem; }
+  .dates h2 { margin: 0 0 1rem; }
 </style>
+
+<script>
+  // Masque les dates passées depuis le dernier build
+  import { masquerPasses } from '../../lib/masquer-passes';
+  masquerPasses();
+</script>

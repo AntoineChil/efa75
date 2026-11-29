@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/optimiser-images.mjs",
     "build:apercu": "node scripts/build-apercu.mjs",
     "preview": "astro preview",
     "migrate": "node scripts/migrate-wp.mjs",

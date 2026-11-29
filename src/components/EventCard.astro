@@ -1,8 +1,8 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { RendezVous } from '../lib/contenu';
 import { getLieu, jour, mois, fmtHeure } from '../site';
 
-interface Props { ev: CollectionEntry<'evenements'>; passe?: boolean }
+interface Props { ev: Pick<RendezVous, 'id' | 'data'>; passe?: boolean }
 const { ev, passe = false } = Astro.props;
 const { titre, date, heureDebut, heureFin, lieu, categorie, inscription } = ev.data;
 const l = getLieu(lieu);
