@@ -54,6 +54,8 @@ const evenements = defineCollection({
     inscription: z.enum(['aucune', 'gratuite', 'payante']).default('aucune'),
     lienInscription: optionnel(z.url()),
     image: optionnel(z.string()),
+    // Identifiant de l'activité d'origine (rempli automatiquement, voir scripts/dates-vers-agenda.mjs)
+    activite: optionnel(z.string()),
   }),
 });
 

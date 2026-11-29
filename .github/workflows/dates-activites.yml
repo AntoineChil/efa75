@@ -1,0 +1,38 @@
+# Après chaque modification d'une activité, transforme ses « Dates dans l'agenda » en événements
+# de l'agenda (modifiables ensuite dans l'admin, rubrique Agenda – Événements).
+# Voir scripts/dates-vers-agenda.mjs. Le commit créé ici déclenche ensuite la publication Netlify.
+name: Dates d'activités vers l'agenda
+on:
+  push:
+    branches: [main]
+    paths: ['src/content/activites/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dates-activites
+  cancel-in-progress: false
+jobs:
+  convertir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer la bibliothèque YAML
+        run: npm install --no-save --no-package-lock yaml@2
+      - name: Créer les événements
+        run: node scripts/dates-vers-agenda.mjs
+      - name: Enregistrer dans le dépôt
+        run: |
+          if [ -z "$(git status --porcelain src/content)" ]; then
+            echo "Rien à enregistrer."
+            exit 0
+          fi
+          git config user.name "Agenda EFA 75 (automatique)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content
+          git commit -m "Agenda : création des événements à partir des dates d'activités"
+          git pull --rebase
+          git push

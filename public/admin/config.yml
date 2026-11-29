@@ -34,7 +34,7 @@ collections:
   - name: evenements
     label: Agenda – Événements
     label_singular: événement
-    description: "Les rencontres ponctuelles : conférences, réunions, sorties. Un événement passé passe automatiquement dans les archives. ⚠ Les dates des activités (galette, groupes de parole…) n'apparaissent pas ici : elles se modifient dans Activités › l'activité › « Dates dans l'agenda »."
+    description: "Tous les rendez-vous de l'agenda. Un événement passé passe automatiquement dans les archives. Les dates ajoutées dans une activité arrivent ici toutes seules (catégorie « Activité ») environ une minute après l'enregistrement : c'est ici qu'on les modifie ensuite."
     folder: src/content/evenements
     create: true
     extension: md
@@ -78,7 +78,7 @@ collections:
         label: Type de rencontre
         widget: select
         required: false
-        options: [Rencontres, Témoignages, Conférence, Groupes de parole, Réunion postulants, Sortie familiale, Administratif]
+        options: [Rencontres, Témoignages, Conférence, Groupes de parole, Réunion postulants, Sortie familiale, Administratif, Activité]
       - name: inscription
         label: Inscription
         widget: select
@@ -94,13 +94,14 @@ collections:
         required: false
         pattern: ['^https://', "L'adresse doit commencer par https://"]
       - { name: image, label: Image (facultative), widget: image, required: false }
+      - { name: activite, label: "Activité liée (rempli automatiquement, à laisser tel quel)", hint: "Identifiant de l'activité dont vient cette date : l'événement apparaît aussi dans « Prochaines dates » sur la page de l'activité.", widget: string, required: false }
       - { name: body, label: Description, widget: markdown }
 
   # ---------------------------------------------------------------- Activités
   - name: activites
     label: Activités
     label_singular: activité
-    description: "Les activités de l'association (groupes de parole, réunions, formations, galette…). Pour les afficher dans l'agenda, ajoutez leurs dates dans le bloc « Dates dans l'agenda » de l'activité : c'est là qu'elles se modifient."
+    description: "Les activités de l'association (groupes de parole, réunions, formations, galette…). Pour les mettre dans l'agenda, ajoutez leurs dates dans le bloc « Dates dans l'agenda » : chaque date devient un événement de l'Agenda (environ une minute après), où vous pourrez la modifier."
     folder: src/content/activites
     create: true
     extension: md
@@ -117,7 +118,7 @@ collections:
       - name: dates
         label: Dates dans l'agenda
         label_singular: date
-        hint: Chaque date ajoutée ici apparaît automatiquement dans l'Agenda (titre, image et description de l'activité), puis passe dans les archives une fois passée.
+        hint: "Chaque date ajoutée ici est transformée en événement de l'Agenda (titre, image et description de l'activité) environ une minute après l'enregistrement, puis retirée de ce bloc. Pour la modifier ou la supprimer ensuite : rubrique Agenda – Événements."
         widget: list
         required: false
         summary: '{{fields.date}} {{fields.heureDebut}}'

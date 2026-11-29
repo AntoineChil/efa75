@@ -31,7 +31,7 @@ Ensuite, il suffit de revenir sur https://efa75.org/admin/ : vous restez connect
 
 > **Événement ou activité ?** Un **événement** est un rendez-vous ponctuel (« Conférence du 29 septembre »).
 > Une **activité** est ce que l'association propose dans la durée (« Les groupes de parole »).
-> Pour qu'une activité apparaisse dans l'agenda, il suffit de lui ajouter des dates (voir §4) : inutile de créer un événement en plus.
+> Pour mettre une activité dans l'agenda, ajoutez-lui des dates (voir §4) : chaque date devient automatiquement un événement de l'agenda.
 
 Dans chaque formulaire, l'**aperçu** à droite montre le résultat avant publication.
 Les champs marqués *obligatoire* doivent être remplis pour pouvoir enregistrer.
@@ -73,11 +73,12 @@ Dans le formulaire de l'activité, sous l'image, le bloc **Dates dans l'agenda**
 4. **Lieu** et **Inscription** : comme pour un événement (voir §3, étapes 5 et 7).
 5. Recommencez pour chaque date (par exemple un groupe de parole tous les mois), puis **Enregistrer**.
 
-Chaque date apparaît **automatiquement dans l'agenda**, avec le titre, l'image et la description de l'activité, et une étiquette « Activité ».
-La page de l'activité affiche aussi ses **prochaines dates**. **Une fois passée, chaque date bascule toute seule dans les archives.**
+**Environ une minute après l'enregistrement**, chaque date devient un **vrai événement** dans **Agenda – Événements** : même titre, image et description que l'activité, catégorie « Activité ». La date est alors **retirée du bloc** de l'activité (c'est normal : elle est maintenant dans l'agenda).
+La page de l'activité affiche ses **prochaines dates**. **Une fois passée, chaque date bascule toute seule dans les archives.**
 
-- **Changer ou annuler une date** : ouvrez l'activité, modifiez la date ou supprimez-la (icône corbeille à côté de la date) › **Enregistrer**.
-- **Ne pas créer d'événement en plus** pour la même date : elle apparaîtrait deux fois dans l'agenda.
+- **Changer l'heure, le lieu, le texte ou annuler une date** : allez dans **Agenda – Événements**, ouvrez l'événement (catégorie « Activité ») › modifiez-le ou supprimez-le › **Enregistrer**. Laissez le champ *Activité liée* tel quel : c'est lui qui relie l'événement à son activité.
+- **Ajouter d'autres dates plus tard** : rouvrez l'activité, ajoutez-les dans le bloc (vide), **Enregistrer**.
+- **Vous ne voyez pas encore l'événement dans l'Agenda ?** Attendez une minute et rechargez l'admin (touche F5). Sur le site, la date est visible tout de suite.
 - Une activité **sans date** reste visible sur la page Activités, mais n'apparaît pas dans l'agenda.
 
 ### Ordre et retrait
