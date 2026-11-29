@@ -51,7 +51,7 @@ Les images et PDF ne sont pas dans l'export XML : copiez le dossier `wp-content/
 4. Inviter chaque bénévole comme collaborateur (rôle *Write*) du dépôt GitHub.
 5. Reconstruction quotidienne (événements passés vers les archives, actualités de la fédération) : dans Cloudflare (projet › *Settings › Builds › Deploy hooks*), créer un hook et l'enregistrer comme secret GitHub `DEPLOY_HOOK` (voir `.github/workflows/reconstruction-quotidienne.yml`).
 6. Vérifier le site sur l'adresse `*.workers.dev`, puis dans Cloudflare (projet › *Settings › Domains & Routes*) ajouter `efa75.org` et `www.efa75.org` et suivre les instructions DNS (chez Gandi).
-7. Netlify : une fois tout vérifié, désactiver les builds automatiques (*Build settings › Stop builds*) ou supprimer le projet ; `netlify.toml` peut alors être supprimé.
+7. Netlify (ancien hébergement) : désactiver les builds automatiques (*Build & deploy › Stop builds*) ou supprimer le projet. Le fichier `netlify.toml` a été retiré du dépôt.
 8. Compléter `src/content/pages/mentions-legales.md`.
 
 Test du CMS en local : `npm run dev`, puis ouvrir http://localhost:4321/admin/ dans Chrome ou Edge et choisir **Travailler avec le dépôt local** (sélectionner ce dossier).
