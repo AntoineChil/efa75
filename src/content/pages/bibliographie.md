@@ -21,12 +21,11 @@ Vous trouverez dans cette revue des témoignages d’adoptés et d’adoptants, 
 
 ## La dernière revue Accueil : 
 
-
 #### Dernier numéro N°220, octobre 2026
 
 ![Dernier numéro N°220, octobre 2026](/medias/uploads/accuil%20n%C3%A0%20220.webp "Retrouvailles")
 
-##### Retrouvailles
+#### Retrouvailles
 
 Les retrouvailles, quand elles ont lieu, constituent un moment singulier, souvent chargé d’attentes, d’émotions et d’incertitudes. Elles peuvent être espérées de longue date, redoutées, idéalisées, ou survenir de manière plus inattendue.
 
