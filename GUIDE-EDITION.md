@@ -29,8 +29,9 @@ Ensuite, il suffit de revenir sur https://efa75.org/admin/ : vous restez connect
 | **Pages du site** | Les pages fixes (Qui sommes-nous, Adhérer, Liens utiles…) | Menu du site |
 | **Réglages** | Adresses e-mail, liens HelloAsso, lieux des rencontres | Partout |
 
-> **Événement ou activité ?** Un **événement** a une date (« Conférence du 29 septembre »).
-> Une **activité** est permanente (« Les groupes de parole »). Une activité peut avoir plusieurs événements dans l'agenda.
+> **Événement ou activité ?** Un **événement** est un rendez-vous ponctuel (« Conférence du 29 septembre »).
+> Une **activité** est ce que l'association propose dans la durée (« Les groupes de parole »).
+> Pour qu'une activité apparaisse dans l'agenda, il suffit de lui ajouter des dates (voir §4) : inutile de créer un événement en plus.
 
 Dans chaque formulaire, l'**aperçu** à droite montre le résultat avant publication.
 Les champs marqués *obligatoire* doivent être remplis pour pouvoir enregistrer.
@@ -61,6 +62,25 @@ L'événement apparaît dans l'agenda. **Une fois la date passée, il bascule to
 ## 4. Gérer les activités
 
 **Ajouter** : **Activités** › **Nouveau** › titre, **résumé** (2 lignes affichées sur la carte), **image**, **description** complète › **Enregistrer**.
+
+### Mettre une activité dans l'agenda : « Dates dans l'agenda »
+
+Dans le formulaire de l'activité, sous l'image, le bloc **Dates dans l'agenda** permet d'indiquer quand elle a lieu.
+
+1. Cliquez sur **Ajouter date**.
+2. **Date** : choisissez le jour dans le calendrier (et la **date de fin** si elle dure plusieurs jours).
+3. **Heure de début / de fin** : au format 15:00 (facultatif).
+4. **Lieu** et **Inscription** : comme pour un événement (voir §3, étapes 5 et 7).
+5. Recommencez pour chaque date (par exemple un groupe de parole tous les mois), puis **Enregistrer**.
+
+Chaque date apparaît **automatiquement dans l'agenda**, avec le titre, l'image et la description de l'activité, et une étiquette « Activité ».
+La page de l'activité affiche aussi ses **prochaines dates**. **Une fois passée, chaque date bascule toute seule dans les archives.**
+
+- **Changer ou annuler une date** : ouvrez l'activité, modifiez la date ou supprimez-la (icône corbeille à côté de la date) › **Enregistrer**.
+- **Ne pas créer d'événement en plus** pour la même date : elle apparaîtrait deux fois dans l'agenda.
+- Une activité **sans date** reste visible sur la page Activités, mais n'apparaît pas dans l'agenda.
+
+### Ordre et retrait
 
 **Choisir l'ordre** : le champ **Ordre d'affichage** décide de la place de l'activité (1 = en premier).
 **L'accueil affiche les 4 premières.** Pour mettre une activité en avant, donnez-lui le numéro 1 et décalez les autres.
@@ -122,7 +142,7 @@ N'abusez pas des encadrés : un ou deux par page suffisent, sinon plus rien ne r
 
 ### Images et documents
 
-- **Images** : de préférence en format paysage et de moins de 1 Mo. Décrivez l'image dans le champ « texte alternatif » (utile aux personnes malvoyantes).
+- **Images** : de préférence en format paysage. Inutile de les réduire vous-même : à l'envoi, elles sont **automatiquement allégées** (1600 px de large au maximum, format WebP). Décrivez l'image dans le champ « texte alternatif » (utile aux personnes malvoyantes).
 - **PDF** (affiche, flyer) : ajoutez-le par le bouton image/fichier, puis faites un lien vers lui.
 - **Photos d'enfants** : ne publiez jamais un enfant reconnaissable sans l'accord écrit de ses parents.
 - **Coller depuis un e-mail ou Word** : collez, puis vérifiez l'aperçu ; supprimez les mises en forme étranges.
