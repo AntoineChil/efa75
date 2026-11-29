@@ -1,13 +1,17 @@
 ---
-titre: 'Réunions de préparation à la parentalité adoptive'
-date: '2027-03-09'
+titre: Réunions de préparation à la parentalité adoptive
+date: 2027-03-09
+dateFin: ''
 heureDebut: '20:30'
-categorie: 'Activité'
-inscription: 'aucune'
-activite: 'reunions-de-temoignages-postulants'
+heureFin: ''
+lieu: ''
+categorie: Activité
+inscription: aucune
+lienInscription: ''
+image: /medias/uploads/kids-cropped.webp
+activite: reunions-de-temoignages-postulants
 ---
 
-**<img src="/medias/2018/10/Postulants-2-300x253.jpg" alt="" class="alignleft" width="227" height="191" loading="lazy">**
 
 Les réunions de témoignage à destination des postulants sont l'occasion pour les candidats à l'adoption **d'écouter le vécu de tout nouveaux parents** sur le chemin de l'adoption. Il partageront avec vous, leurs doutes, leurs espoirs, leurs coups de blues et leur joie lorsque le coup de fil magique est arrivé.
 
