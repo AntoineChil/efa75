@@ -1,8 +1,9 @@
 ---
 titre: PIQUE-NIQUE de rentrée
-ordre: 10
+ordre: 7
 resume: ''
 image: /medias/uploads/image_2026-11-30_161620573.webp
+dates: []
 ---
 
 Plus d'information à suivre
