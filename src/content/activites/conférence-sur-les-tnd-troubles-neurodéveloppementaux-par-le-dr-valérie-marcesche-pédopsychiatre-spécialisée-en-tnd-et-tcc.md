@@ -3,14 +3,6 @@ titre: Conférence sur les TND (Troubles NeuroDéveloppementaux) par le Dr Valé
 ordre: 10
 resume: ''
 image: ''
-dates:
-  - date: 2027-10-07
-    dateFin: ''
-    heureDebut: '20:30'
-    heureFin: ''
-    lieu: ''
-    inscription: aucune
-    lienInscription: ''
 ---
 
 Plus d'information à suivre
