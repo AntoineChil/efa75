@@ -1,6 +1,6 @@
 ---
 titre: Les parcours vers l'adoption
-ordre: 5
+ordre: 10
 resume: "Deux formations en visio pour les candidats : se préparer à l'adoption, puis affiner son projet après l'agrément."
 image: ''
 dates: []
