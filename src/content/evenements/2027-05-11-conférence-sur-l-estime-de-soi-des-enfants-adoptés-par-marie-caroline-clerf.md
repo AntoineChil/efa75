@@ -1,9 +1,15 @@
 ---
-titre: 'Conférence sur "L''estime de soi des enfants adoptés" par Marie Caroline CLERF'
-date: '2027-05-11'
-categorie: 'Activité'
-inscription: 'aucune'
-activite: 'conférence-sur-l-estime-de-soi-des-enfants-adoptés-par-marie-caroline-clerf'
+titre: 'Conférence sur "L''estime de soi : un super pouvoir pour bien grandir." par Marie Caroline CLERF'
+date: 2027-05-11
+dateFin: ''
+heureDebut: ''
+heureFin: ''
+lieu: ''
+categorie: Activité
+inscription: aucune
+lienInscription: ''
+image: ''
+activite: conférence-sur-l-estime-de-soi-des-enfants-adoptés-par-marie-caroline-clerf
 ---
 
 Plus d'information à suivre
