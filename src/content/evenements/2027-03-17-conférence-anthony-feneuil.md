@@ -1,11 +1,15 @@
 ---
-titre: 'Conférence Anthony  FENEUIL le 17 mars'
-date: '2027-03-17'
+titre: Conférence Anthony  FENEUIL
+date: 2027-03-17
+dateFin: ''
 heureDebut: '20:30'
-categorie: 'Activité'
-inscription: 'aucune'
-image: '/medias/uploads/image_2026-11-30_154417647.webp'
-activite: 'conférence-anthony-feneuil'
+heureFin: ''
+lieu: ''
+categorie: Activité
+inscription: aucune
+lienInscription: ''
+image: /medias/uploads/image_2026-11-30_154417647.webp
+activite: conférence-anthony-feneuil
 ---
 
 Plus d'information à suivre
