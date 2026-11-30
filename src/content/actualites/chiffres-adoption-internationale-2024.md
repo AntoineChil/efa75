@@ -1,6 +1,6 @@
 ---
 titre: Les chiffres de l'adoption internationale en 2025
-date: 2026-11-24
+date: 2026-11-30
 dateIncertaine: true
 categories:
   - Adoption internationale
