@@ -1,5 +1,5 @@
 ---
-titre: 'Conférence sur "L''estime de soi : un super pouvoir pour bien grandir." par Marie Caroline CLERF'
+titre: 'Conférence sur "L''estime de soi : un super pouvoir pour bien grandir." par Marie Charlotte CLERF'
 date: 2027-05-11
 dateFin: ''
 heureDebut: ''
