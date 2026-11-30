@@ -27,4 +27,4 @@ EFA 75 ne confie pas d'enfant à l'adoption. Nos bénévoles, tous parents adopt
 
 - [AFA – Agence française de l'adoption](https://www.agence-adoption.fr/) : portail de l'adoption internationale
 - [EFA – Enfance & Familles d'Adoption](https://www.adoptionefa.org/) : site national de la fédération
-- [EPA – Espace Paris Adoption](https://www.paris.fr/services-et-infos-pratiques/aides-et-demarches/demarches/adopter-un-enfant-les-demarches-131) : l'adoption à Paris
+- [BDE - (Bureau des Droits et des projets de vie des Enfants) ](https://www.paris.fr/pages/adopter-un-enfant-les-demarches-131): l'adoption à Paris
