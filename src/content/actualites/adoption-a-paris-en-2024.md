@@ -1,12 +1,15 @@
 ---
-titre: "L'adoption à Paris en 2024"
-date: "2026-11-24"
+titre: L'adoption à Paris en 2025
+date: 2026-11-30
 dateIncertaine: true
-categories: ["Adoption en France"]
+categories:
+  - Adoption en France
+resume: ''
+image: ''
 ---
 
-L'EPA, (Espace Paris Adoption) nous a transmis ses premiers chiffres de l'adoption à Paris en 2024
+Le BDE, (Bureau de Droits et des projets de ie des enfants) nous a transmis les chiffres de l'adoption à Paris en 2025:
 
-En 2024 11 pupilles d'état ont été placés en vue d'adoption à Paris,  9 bébés nés sous le secret dont 4 nés en dehors du département , 6 adoptions d'enfants grands dont 5 par leur famille d'accueil,  entre 4 et 13 ans   et 1 enfant de 5 ans adopté par une famille parisienne.
+16 pupilles dont 13 bébés et 3 enfants "grands" ( 4 ans 1/2, 6 ans, 6 ans 1/2) . L'un d'entre eux a été adopté par sa famille d'accueil.
 
-5 enfants ont été adoptés à l'étranger contre 8 en 2022, 2 au Vietnam, 1 enfant de 8 ans en Bulgarie, un en Colombie et un au Gabon. voir le détail au dessus.
+5 adoptions internationales dont 2 en Colombie ( 7 mois et 2 ans) et 3 en Thaïlande (5 ans 1/2 et 2 de 6 ans).
