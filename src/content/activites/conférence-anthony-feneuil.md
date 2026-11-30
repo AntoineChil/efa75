@@ -1,6 +1,6 @@
 ---
 titre: Conférence Anthony  FENEUIL
-ordre: 5
+ordre: 4
 resume: |-
   A l'issu de l'assemblée générale, Anthony FENEUIL nous présentera son livre.
   "Rien de Caché".
