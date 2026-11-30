@@ -1,5 +1,5 @@
 ---
-titre: Conférence sur "L'estime de soi des enfants adoptés" par Marie Charlotte CLERF
+titre: 'Conférence sur "L''estime de soi : un super pouvoir pour bien grandir." par Marie Charlotte CLERF'
 ordre: 6
 resume: ''
 image: ''
