@@ -1,12 +1,19 @@
 ---
-titre: "Nous contacter"
-description: "Une question sur l'adoption, nos rencontres ou votre adhésion ? Les bénévoles d'EFA 75 vous répondent."
-image: "/images/contact.jpg"
+titre: Nous contacter
+description: Une question sur l'adoption, nos rencontres ou votre adhésion ? Les bénévoles d'EFA 75 vous répondent.
+seo: ''
+sommaire: false
+chiffres: []
+image: /images/contact.jpg
 ---
 
 ## Vous venez d'obtenir votre agrément ?
 
 Vous êtes adhérent et vous venez d'obtenir votre agrément ? Écrivez-nous, nous aimerions en parler. Tout commence !
+
+## Un enfant vous est confié?
+
+ Envoyez nous le faire-part, une photo et quelques infos. Nous partagerons votre bonheur.
 
 ## Suivez-nous
 
