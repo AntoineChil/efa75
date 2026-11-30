@@ -3,14 +3,6 @@ titre: Réunions de préparation à la parentalité adoptive le 22 juin
 ordre: 7
 resume: Écouter de tout nouveaux parents raconter leur chemin vers l'adoption, échanger entre postulants et avec l'équipe EFA 75.
 image: /medias/uploads/Portrait familial chaleureux sur canapé.webp
-dates:
-  - date: 2027-06-22
-    dateFin: ''
-    heureDebut: '20:30'
-    heureFin: ''
-    lieu: ''
-    inscription: aucune
-    lienInscription: ''
 ---
 
 Les réunions de témoignage à destination des postulants sont l'occasion pour les candidats à l'adoption **d'écouter le vécu de tout nouveaux parents** sur le chemin de l'adoption. Il partageront avec vous, leurs doutes, leurs espoirs, leurs coups de blues et leur joie lorsque le coup de fil magique est arrivé.
