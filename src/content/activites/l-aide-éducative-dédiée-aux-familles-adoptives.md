@@ -1,5 +1,5 @@
 ---
-titre: L'aide éducative dédiée aux familles adoptives
+titre: "Le 26 janvier: L'aide éducative dédiée aux familles adoptives"
 ordre: 3
 resume: |-
   Conférence par Fanny Cohen-Herlem, Alexandra Mollet et Carole Comper 
