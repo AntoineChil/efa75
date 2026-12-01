@@ -1,5 +1,5 @@
 ---
-titre: Réunions de préparation à la parentalité adoptive le 9 mars
+titre: Réunions de préparation à la parentalité adoptive de printemps
 ordre: 3
 resume: Écouter de tout nouveaux parents raconter leur chemin vers l'adoption, échanger entre postulants et avec l'équipe EFA 75.
 image: /medias/uploads/Parentailité adoptive au parc.webp
