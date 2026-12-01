@@ -1,11 +1,15 @@
 ---
-titre: 'Réunions de préparation à la parentalité adoptive le 22 juin'
-date: '2027-06-22'
+titre: Réunions de préparation à la parentalité adoptive le 22 juin
+date: 2027-06-22
+dateFin: ''
 heureDebut: '20:30'
-categorie: 'Activité'
-inscription: 'aucune'
-image: '/medias/uploads/Portrait familial chaleureux sur canapé.webp'
-activite: 'réunions-de-préparation-à-la-parentalité-adoptive-le-22-juin'
+heureFin: ''
+lieu: ''
+categorie: Activité
+inscription: aucune
+lienInscription: ''
+image: /medias/uploads/Parentailité adoptive au parc.webp
+activite: réunions-de-préparation-à-la-parentalité-adoptive-le-22-juin
 ---
 
 Les réunions de témoignage à destination des postulants sont l'occasion pour les candidats à l'adoption **d'écouter le vécu de tout nouveaux parents** sur le chemin de l'adoption. Il partageront avec vous, leurs doutes, leurs espoirs, leurs coups de blues et leur joie lorsque le coup de fil magique est arrivé.
