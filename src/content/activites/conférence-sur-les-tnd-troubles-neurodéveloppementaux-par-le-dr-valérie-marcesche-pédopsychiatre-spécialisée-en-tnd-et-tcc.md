@@ -1,8 +1,9 @@
 ---
-titre: Conférence sur les TND (Troubles NeuroDéveloppementaux) par le Dr Valérie MARCESCHE, pédopsychiatre spécialisée en TND et TCC.
+titre: Conférence sur les TND (Troubles NeuroDéveloppementaux) par le Dr Valérie MARCESCHE
 ordre: 10
 resume: ''
 image: ''
+dates: []
 ---
 
 Plus d'information à suivre
