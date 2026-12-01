@@ -1,5 +1,5 @@
 ---
-titre: Le 17 janvier, la galette est de retour
+titre: 'Le 17 janvier: La galette est de retour'
 ordre: 2
 resume: Qui sera couronné, cette année, roi ou reine ?  Pour tenter votre chance, venez déguster de délicieuses galettes avec nous!
 image: /medias/uploads/galette.jpg
