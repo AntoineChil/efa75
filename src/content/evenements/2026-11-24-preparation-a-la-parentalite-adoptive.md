@@ -1,8 +1,15 @@
 ---
-titre: "Préparation à la parentalité adoptive"
-date: "2026-11-24"
-heureDebut: "20:30"
-inscription: "aucune"
+titre: Réunion de préparation à la parentalité adoptive
+date: 2026-11-24
+dateFin: ''
+heureDebut: '20:30'
+heureFin: ''
+lieu: ''
+categorie: ''
+inscription: aucune
+lienInscription: ''
+image: ''
+activite: ''
 ---
 
 **Vous êtes en cours de procédure pour adopter un enfant ?** 
