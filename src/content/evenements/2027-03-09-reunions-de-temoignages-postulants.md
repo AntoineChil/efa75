@@ -1,5 +1,5 @@
 ---
-titre: Réunions de préparation à la parentalité adoptive
+titre: Réunion de préparation à la parentalité adoptive
 date: 2027-03-09
 dateFin: ''
 heureDebut: '20:30'
