@@ -1,10 +1,11 @@
 ---
-titre: Conférence Anthony  FENEUIL le 17 mars
+titre: Conférence Anthony  FENEUIL
 ordre: 4
 resume: |-
   A l'issu de l'assemblée générale, Anthony FENEUIL nous présentera son livre.
   "Rien de Caché".
 image: /medias/uploads/image_2026-11-30_154417647.webp
+dates: []
 ---
 
 Plus d'information à suivre
