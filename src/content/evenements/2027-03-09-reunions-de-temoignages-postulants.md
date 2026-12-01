@@ -8,7 +8,7 @@ lieu: ''
 categorie: Activité
 inscription: aucune
 lienInscription: ''
-image: /medias/uploads/Portrait familial chaleureux sur canapé.webp
+image: /medias/uploads/Parentailité adoptive au parc.webp
 activite: reunions-de-temoignages-postulants
 ---
 
