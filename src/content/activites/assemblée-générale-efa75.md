@@ -3,7 +3,14 @@ titre: Assemblée générale EFA75
 ordre: 4
 resume: Cette AG sera suivie du témoignage d'Anthony Feneuil
 image: /medias/uploads/assemblée générale.webp
-dates: []
+dates:
+  - date: 2027-03-17
+    dateFin: ''
+    heureDebut: '19:45'
+    heureFin: ''
+    lieu: ''
+    inscription: aucune
+    lienInscription: ''
 ---
 
 Nous nous réunirons pour prendre connaissance et approuver le rapport d'activités 2026 , le rapport financier 2026 et le budget 2027.
