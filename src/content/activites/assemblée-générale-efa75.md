@@ -1,7 +1,7 @@
 ---
-titre: Assemblée générale EFA75 le 17 mars
+titre: Assemblée générale EFA75
 ordre: 4
-resume: ''
+resume: Cette AG sera suivie du témoignage d'Anthony Feneuil
 image: /medias/uploads/assemblée générale.webp
 dates: []
 ---
