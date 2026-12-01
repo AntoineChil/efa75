@@ -1,5 +1,5 @@
 ---
-titre: Réunions de préparation à la parentalité adoptive le 22 juin
+titre: Réunions de préparation à la parentalité adoptive
 date: 2027-06-22
 dateFin: ''
 heureDebut: '20:30'
