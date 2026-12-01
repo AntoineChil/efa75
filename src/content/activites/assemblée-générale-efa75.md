@@ -10,6 +10,6 @@ Nous nous réunirons pour prendre connaissance et approuver le rapport d'activit
 
 Nous élirons également les administrateurs.
 
-Cette assemblée générale sera suivie  du témoignage d'Anthony Feneuil
+**Cette assemblée générale sera suivie  du témoignage d'Anthony Feneuil**
 
 <img src="/medias/uploads/assembl%C3%A9e%20g%C3%A9n%C3%A9rale.webp" alt="" class="habillage habillage-droite habillage-petite" loading="lazy" />
