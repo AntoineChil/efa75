@@ -5,7 +5,14 @@ resume: |-
   A l'issu de l'assemblée générale, Anthony FENEUIL nous présentera son livre.
   "Rien de Caché".
 image: /medias/uploads/image_2026-11-30_154417647.webp
-dates: []
+dates:
+  - date: 2027-03-17
+    dateFin: ''
+    heureDebut: '20:30'
+    heureFin: ''
+    lieu: ''
+    inscription: aucune
+    lienInscription: ''
 ---
 
 Plus d'information à suivre
