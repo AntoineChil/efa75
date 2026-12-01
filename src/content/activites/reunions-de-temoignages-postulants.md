@@ -2,7 +2,7 @@
 titre: Réunions de préparation à la parentalité adoptive le 9 mars
 ordre: 3
 resume: Écouter de tout nouveaux parents raconter leur chemin vers l'adoption, échanger entre postulants et avec l'équipe EFA 75.
-image: /medias/uploads/Portrait familial chaleureux sur canapé.webp
+image: /medias/uploads/Parentailité adoptive au parc.webp
 dates: []
 ---
 
