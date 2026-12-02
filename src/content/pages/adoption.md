@@ -1,7 +1,11 @@
 ---
-titre: "L'adoption"
+titre: L'adoption
+description: ''
 seo: "S'informer sur l'adoption à Paris : agrément, démarches, adoption nationale et internationale, OAA. EFA 75 accompagne les candidats à l'adoption."
-ancienneUrl: "/page-d-exemple/"
+sommaire: false
+chiffres: []
+image: ''
+ancienneUrl: /page-d-exemple/
 ---
 
 <img src="/medias/2018/10/Mains-adoption2.png" alt="" class="alignnone" width="792" height="401" loading="lazy">
@@ -32,7 +36,7 @@ Encore bien d'autres sujets que vous pourrez lire sur le site de la fédération
 
 ## Quelles OAA pour les parisiens ?
 
-#### Voir notre onglet "Liens utiles"
+#### [Voir notre onglet "Liens utiles"](https://efa75.efa-paris.workers.dev/liens-utiles/)
 
 ## Enfants en recherche de famille (ERF)
 
