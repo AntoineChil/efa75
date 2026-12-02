@@ -1,5 +1,5 @@
 ---
-titre: "le 22 juin: Réunion de préparation à la parentalité adoptive d'été"
+titre: 'le 22 juin: Réunion de préparation à la parentalité adoptive'
 ordre: 7
 resume: Écouter de tout nouveaux parents raconter leur chemin vers l'adoption, échanger entre postulants et avec l'équipe EFA 75.
 image: /medias/uploads/Parentailité adoptive au parc.webp
