@@ -1,5 +1,5 @@
 ---
-titre: Conférence sur les TND (Troubles NeuroDéveloppementaux) par le Dr Valérie MARCESCHE
+titre: 'Le 7 octobre: Conférence sur les TND (Troubles NeuroDéveloppementaux) par le Dr Valérie MARCESCHE'
 ordre: 10
 resume: ''
 image: ''
