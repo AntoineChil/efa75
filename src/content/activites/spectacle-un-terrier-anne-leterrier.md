@@ -1,8 +1,16 @@
 ---
-titre: "Le 10 décembre, vous êtes invité au théâtre : « Un terrier », solo à voix nue d’Anne Leterrier"
+titre: 'Le 10 décembre: Vous êtes invité au théâtre : « Un terrier », solo à voix nue d’Anne Leterrier'
 ordre: 1
-resume: "Un seul-en-scène d'Anne Leterrier sur sa naissance sous X et la recherche de ses origines, suivi d'un moment d'échange. Soirée réservée aux adhérents."
-image: "/medias/2026/10/anne-leterrier-dans-un-terrierP.jpg"
+resume: Un seul-en-scène d'Anne Leterrier sur sa naissance sous X et la recherche de ses origines, suivi d'un moment d'échange. Soirée réservée aux adhérents.
+image: /medias/2026/10/anne-leterrier-dans-un-terrierP.jpg
+dates:
+  - date: 2026-12-10
+    dateFin: ''
+    heureDebut: ''
+    heureFin: ''
+    lieu: ''
+    inscription: aucune
+    lienInscription: ''
 ---
 
 ## ***Un terrier*** **Solo à Voix Nue**   **De Anne Leterrier**
