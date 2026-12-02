@@ -12,7 +12,7 @@ Ces groupes qui se tiennent en présentiel sont animés par des psychologues et 
 
 **Les groupes sont en formation pour l'année 26-27**. Si vous voulez vous inscrire, contactez  **Hélène**  (helene.efa75@outlook.com) en précisant votre nom, votre prénom, l'âge de l'enfant et sa classe de scolarisation qui vous indiquera les disponibilités.
 
-**Il y a 2 groupes de postulants,** qui sont actuellement sur liste d'attente, mais dans lesquels on peut entrer en cours d'année. Demandez à **[Hélène](helene.efa75@outlook.com)** de vous inscrire sur cette liste
+**Il y a 2 groupes de postulants,** qui sont actuellement sur liste d'attente, mais dans lesquels on peut entrer en cours d'année. Demandez à **Hélène** de vous inscrire sur cette liste
 
 **Il y a 5 groupes de parole de parents:**
 
