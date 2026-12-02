@@ -1,5 +1,5 @@
 ---
-titre: PIQUE-NIQUE de rentrée
+titre: 'Le 12 septembre: Pique-nique  de rentrée'
 ordre: 8
 resume: ''
 image: /medias/uploads/image_2026-11-30_161620573.webp
