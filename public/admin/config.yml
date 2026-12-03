@@ -1,7 +1,7 @@
 # Configuration de l'interface d'administration (Sveltia CMS) — https://github.com/sveltia/sveltia-cms
 backend:
   name: github
-  repo: AntoineChil/efa75
+  repo: efa75/efa75
   branch: main
   # Connexion « Se connecter avec GitHub » via Sveltia CMS Auth (Worker Cloudflare, voir README étape 3)
   base_url: https://sveltia-cms-auth.efa-paris.workers.dev

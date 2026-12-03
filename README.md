@@ -39,7 +39,7 @@ Les images et PDF ne sont pas dans l'export XML : copiez le dossier `wp-content/
 
 ## Mise en ligne (une seule fois)
 
-1. Dépôt GitHub **public** `AntoineChil/efa75` (déjà fait).
+1. Dépôt GitHub **public** `efa75/efa75`, dans l'organisation GitHub de l'association (déjà fait).
 2. **Cloudflare** : compte gratuit sur https://dash.cloudflare.com › *Workers & Pages › Create › Import a repository*, choisir le dépôt, puis :
    - *Build command* : `npm run build` · *Deploy command* : `npx wrangler deploy`
    - La configuration est dans `wrangler.jsonc` (site statique servi depuis `dist/`, sans adaptateur). Node 22 est lu dans `.nvmrc` ; les redirections (`public/_redirects`, sans doublon : Cloudflare les refuse) et en-têtes (`public/_headers`) sont pris en compte.
