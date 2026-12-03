@@ -36,7 +36,7 @@ Encore bien d'autres sujets que vous pourrez lire sur le site de la fédération
 
 ## Quelles OAA pour les parisiens ?
 
-#### [Voir notre onglet "Liens utiles"](https://efa75.efa-paris.workers.dev/liens-utiles/)
+#### [Voir notre onglet "Liens utiles"](/liens-utiles/)
 
 ## Enfants en recherche de famille (ERF)
 

@@ -15,7 +15,7 @@ Contact : efa75.infos@gmail.com
 
 ## Hébergement
 
-Netlify, Inc. – 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis – www.netlify.com
+Cloudflare, Inc. – 101 Townsend St, San Francisco, CA 94107, États-Unis – www.cloudflare.com
 
 ## Données personnelles
 
