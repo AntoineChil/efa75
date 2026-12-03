@@ -1,12 +1,19 @@
 ---
-titre: "Bienvenue sur le site d'EFA 75"
-description: "EFA 75 est l'association parisienne du mouvement Enfance & Familles d'Adoption. Animée par des parents adoptifs bénévoles, elle accompagne les candidats à l'adoption, les familles et les personnes adoptées. EFA 75 ne confie pas d'enfant à l'adoption."
+titre: Bienvenue sur le site d'EFA 75
+description: EFA 75 est l'association parisienne du mouvement Enfance & Familles d'Adoption. Animée par des parents adoptifs bénévoles, elle accompagne les candidats à l'adoption, les familles et les personnes adoptées. EFA 75 ne confie pas d'enfant à l'adoption.
+seo: ''
+sommaire: false
 chiffres:
-  - { valeur: "1953", libelle: "création du mouvement EFA" }
-  - { valeur: "88", libelle: "associations départementales" }
-  - { valeur: "4 700", libelle: "familles adhérentes en France" }
-  - { valeur: "1984", libelle: "reconnue d'utilité publique" }
-ancienneUrl: "/"
+  - valeur: '200'
+    libelle: adhérents
+  - valeur: '7'
+    libelle: groupes de parole
+  - valeur: '5'
+    libelle: conférences thématiques
+  - valeur: '5'
+    libelle: réunions de préparation à a parentalité adoptive
+image: ''
+ancienneUrl: /
 ---
 
 Créée en 1953, Enfance & Familles d’Adoption (EFA) est une fédération de 88 associations départementales, couvrant 94 départements, (métropole et Drom-Com) et regroupant 4 700 familles.
