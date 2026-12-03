@@ -1,0 +1,49 @@
+# Construit le site et le publie sur Cloudflare (Worker « efa75 »).
+# Remplace la connexion Git de Cloudflare, qui ne parvenait pas à lire le dépôt de l'organisation.
+# Déclencheurs :
+#   - chaque modification de la branche main (admin, bénévoles, développeurs) ;
+#   - après la création automatique des événements de l'agenda (workflow « Dates d'activités vers l'agenda »),
+#     car un commit fait par une GitHub Action ne déclenche pas les autres workflows ;
+#   - chaque nuit, pour basculer les événements passés dans les archives et rafraîchir les actualités de la fédération ;
+#   - à la demande (onglet Actions > Publier le site > Run workflow).
+# Prérequis (Settings > Secrets and variables > Actions) :
+#   - secrets CLOUDFLARE_API_TOKEN (modèle « Edit Cloudflare Workers ») et CLOUDFLARE_ACCOUNT_ID ;
+#   - variable APERCU = 1 tant que le site est en démonstration (bandeau + non indexé) ; la supprimer à la mise en ligne.
+name: Publier le site
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Dates d'activités vers l'agenda"]
+    types: [completed]
+  schedule:
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publication
+  cancel-in-progress: true
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Construire le site
+        env:
+          APERCU: ${{ vars.APERCU }}
+        run: npm run build
+      - name: Publier sur Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

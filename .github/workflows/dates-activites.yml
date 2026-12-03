@@ -1,6 +1,6 @@
 # Après chaque modification d'une activité, transforme ses « Dates dans l'agenda » en événements
 # de l'agenda (modifiables ensuite dans l'admin, rubrique Agenda – Événements).
-# Voir scripts/dates-vers-agenda.mjs. Le commit créé ici déclenche ensuite la publication Cloudflare.
+# Voir scripts/dates-vers-agenda.mjs. Le workflow « Publier le site » (publier.yml) publie ensuite le résultat.
 name: Dates d'activités vers l'agenda
 on:
   push:
