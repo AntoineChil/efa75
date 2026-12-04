@@ -4,7 +4,7 @@ description: ''
 seo: "Les adresses utiles de l'adoption : BDA de Paris, AFA, MAI, CNAOP, OAA, associations par pays d'origine, parrainage et professionnels."
 sommaire: true
 chiffres: []
-image: /medias/uploads/liens utiles.webp
+image: /medias/uploads/liens-utiles.webp
 ancienneUrl: /liens-utiles/
 ---
 

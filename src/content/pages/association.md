@@ -4,7 +4,7 @@ description: ''
 seo: "EFA 75, association parisienne d'Enfance & Familles d'Adoption : nos objectifs, qui peut nous rejoindre et nos activités pour les familles adoptives."
 sommaire: false
 chiffres: []
-image: /medias/uploads/quisommes nous.webp
+image: /medias/uploads/qui-sommes-nous.webp
 ancienneUrl: /a-votre-service/
 ---
 
