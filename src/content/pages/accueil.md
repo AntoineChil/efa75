@@ -4,14 +4,14 @@ description: EFA 75 est l'association parisienne du mouvement Enfance & Familles
 seo: ''
 sommaire: false
 chiffres:
+  - valeur: '4700'
+    libelle: Familles adhérents dans toute la France
+  - valeur: '88'
+    libelle: Associations départementales
   - valeur: '200'
-    libelle: adhérents
-  - valeur: '7'
-    libelle: groupes de parole
-  - valeur: '5'
-    libelle: conférences thématiques
-  - valeur: '5'
-    libelle: réunions de préparation à a parentalité adoptive
+    libelle: familles adhérentes à Paris
+  - valeur: 50 rencontres à Paris
+    libelle: 7 groupes de paroles 5 fois par an, 5 conférences, 5 réunions postulants, 3 rencontres festives.
 image: ''
 ancienneUrl: /
 ---
