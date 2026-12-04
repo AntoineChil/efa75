@@ -1,11 +1,13 @@
 ---
-titre: "Liens utiles"
+titre: Liens utiles
+description: ''
 seo: "Les adresses utiles de l'adoption : BDA de Paris, AFA, MAI, CNAOP, OAA, associations par pays d'origine, parrainage et professionnels."
 sommaire: true
-ancienneUrl: "/liens-utiles/"
+chiffres: []
+image: /medias/uploads/liens utiles.webp
+ancienneUrl: /liens-utiles/
 ---
 
-<img src="/medias/2018/10/Liens-utiles2.jpg" alt="" class="alignnone" width="800" height="408" loading="lazy">
 
 ## Les liens utiles pour favoriser vos recherches
 
@@ -27,7 +29,7 @@ L’AFA est une agence publique placée sous la tutelle des ministères des Affa
 
 #### Liste des services d'adoption des Conseils départementaux
 
-Afin de multiplier vos chances  d'être reconnu comme la bonne famille pour un enfant, vous pouvez déposer votre dossier (agrément + lettre de motivation/présentation qui explique les spécificités de votre projet ou tout autre élément permettant de mettre en avant votre singularité) dans tous les services d'adoption attachés aux conseils départementaux de France. Il se peut en effet que votre profil ne corresponde pas tout à fait aux pupilles de Paris, et qu'en province, ce soit vous qui soyez préféré. Si vous voulez tenter votre chance,  **voici les [coordonnées](/medias/2021/03/contacts_cd_-_2021_cle85b1af-1.pdf)**  des 102 conseils départementaux
+Afin de multiplier vos chances  d'être reconnu comme la bonne famille pour un enfant, vous pouvez déposer votre dossier (agrément + lettre de motivation/présentation qui explique les spécificités de votre projet ou tout autre élément permettant de mettre en avant votre singularité) dans tous les services d'adoption attachés aux conseils départementaux de France. Il se peut en effet que votre profil ne corresponde pas tout à fait aux pupilles de Paris, et qu'en province, ce soit vous qui soyez préféré. Si vous voulez tenter votre chance,  **voici les** **[coordonnées](/medias/2021/03/contacts_cd_-_2021_cle85b1af-1.pdf)**  des 102 conseils départementaux
 
 #### Ministère des Affaires Etrangères :
 
@@ -48,9 +50,9 @@ Chaque enfant a des droits fondamentaux en matière de soins, d’éducation, de
 
 ## **Liste des psychiatres agréés adoption à Paris :**
 
-Voici une liste de psychiatres  que vous pouvez consulter pendant **la procédure d'agrément** ou pour un soutien ultérieur en cliquant **[ICI](/medias/2026/01/Liste-des-psys-2026-1.doc).**
+Voici une liste de psychiatres  que vous pouvez consulter pendant **la procédure d'agrément** ou pour un soutien ultérieur en cliquant [**ICI**](/medias/2026/01/Liste-des-psys-2026-1.doc)**.**
 
-Depuis juin 2022, **une fiche technique des attendus du rapport psychologique**, à donner au praticien consulté  se trouve dans le dossier de candidature.  A défaut ou pour les anciens vous pouvez l'obtenir en cliquant **[ICI](/medias/2022/11/annexe-trame-rapport-psychiatre.pdf).**
+Depuis juin 2022, **une fiche technique des attendus du rapport psychologique**, à donner au praticien consulté  se trouve dans le dossier de candidature.  A défaut ou pour les anciens vous pouvez l'obtenir en cliquant [**ICI**](/medias/2022/11/annexe-trame-rapport-psychiatre.pdf)**.**
 
 Cette liste inclue également une liste de psychologues habilités à constituer le rapport psychologique de votre agrément mais aussi à travailler avec vous sur les **questions spécifiques et les tests demandés par la Colombie.**
 
@@ -67,7 +69,7 @@ Si vous vous sentez capable d'accepter certaines de ces pathologies, n'hésitez 
 Une fois l’agrément en poche, 2 voies s’offrent à vous pour une adoption internationale :
 – une adoption par l’AFA (Agence Française de l’Adoption, https://www.agence-adoption.fr), agence publique servant d’intermédiaire pour l’adoption ;
 – une démarche accompagnée par un OAA (Organisme Autorisé pour l’Adoption).
-Pour servir d’intermédiaire pour l’adoption, les OAA doivent disposer d’une habilitation du Ministère des Affaires Etrangères et d’une accréditation par les autorités du ou des pays d’origine des enfants. Ils doivent également être autorisés par les conseils généraux (CG) des départements. . Depuis la loi du 22 février 2022, leur nombre a considérablement diminué mais elles ont en général une autorisation nationale. La liste qui se trouve [**sur le site de la MAI**](https://www.diplomatie.gouv.fr/fr/adopter-a-l-etranger/les-acteurs-de-l-adoption-internationale/les-operateurs-de-l-adoption-internationale/) 
+Pour servir d’intermédiaire pour l’adoption, les OAA doivent disposer d’une habilitation du Ministère des Affaires Etrangères et d’une accréditation par les autorités du ou des pays d’origine des enfants. Ils doivent également être autorisés par les conseils généraux (CG) des départements. . Depuis la loi du 22 février 2022, leur nombre a considérablement diminué mais elles ont en général une autorisation nationale. La liste qui se trouve **[sur le site de la MAI](https://www.diplomatie.gouv.fr/fr/adopter-a-l-etranger/les-acteurs-de-l-adoption-internationale/les-operateurs-de-l-adoption-internationale/)** 
 
 L'**adoption individuelle** est maintenant interdite (loi du 8 février 2022). Les dossier en cours peuvent se terminer selon leur avancement, mais nous vous déconseillons d'initier une telle démarche
 
