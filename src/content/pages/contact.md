@@ -4,7 +4,7 @@ description: Une question sur l'adoption, nos rencontres ou votre adhésion ? Le
 seo: ''
 sommaire: false
 chiffres: []
-image: /images/contact.jpg
+image: /medias/uploads/contacts.webp
 ---
 
 ## Vous venez d'obtenir votre agrément ?
