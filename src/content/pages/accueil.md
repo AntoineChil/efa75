@@ -5,13 +5,13 @@ seo: ''
 sommaire: false
 chiffres:
   - valeur: '4700'
-    libelle: Familles adhérents dans toute la France
+    libelle: Familles adhérentes dans toute la France
   - valeur: '88'
     libelle: Associations départementales
   - valeur: '200'
     libelle: familles adhérentes à Paris
-  - valeur: 50 rencontres à Paris
-    libelle: 7 groupes de paroles 5 fois par an, 5 conférences, 5 réunions postulants, 3 rencontres festives.
+  - valeur: '50'
+    libelle: 'activités : 7 groupes de paroles 5 fois par an, 5 conférences, 5 réunions postulants, 3 rencontres festives.'
 image: ''
 ancienneUrl: /
 ---
