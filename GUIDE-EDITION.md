@@ -103,11 +103,25 @@ Les 3 actualités les plus récentes apparaissent sur l'accueil.
 
 **Pages du site** › cliquez sur la page › modifiez › **Enregistrer**.
 
-- **accueil** : le bloc « Qui sommes-nous » de la page d'accueil. Le champ **Chapô** est le texte d'introduction ;
-  les **Chiffres clés** sont les 4 tuiles (ex. « 1953 » – « création du mouvement EFA ») ;
-  le **Contenu** est le texte affiché quand on clique sur « Lire la suite ».
 - **Afficher un sommaire sur le côté** : ajoute une liste cliquable des titres (utilisé sur Liens utiles).
   Pour qu'un titre apparaisse dans le sommaire, utilisez le bouton **Titre** de l'éditeur.
+
+### La page d'accueil
+
+**Page d'accueil** › modifiez › **Enregistrer**. Les blocs sont dans l'ordre de la page, de haut en bas :
+
+1. **Haut de page** : grand titre, phrase, texte, boutons (le premier est en couleur) et image de droite.
+2. **Qui sommes-nous** : texte d'introduction et **chiffres clés** (les tuiles) ; **2 bis** est le texte affiché en cliquant sur « Lire la suite ».
+3. **Bloc Activités** et 5. **Bloc Actualités** : titres et nombre de cartes ; les cartes se remplissent toutes seules.
+4. **Pour qui ?** : les cartes (titre, texte, lien) ; on peut en ajouter, en retirer ou les réordonner.
+6. **Encadré jaune « Adhérer »** : textes ; les liens HelloAsso restent dans **Réglages**.
+
+Chaque bloc a une case **Afficher ce bloc** pour le masquer sans perdre son contenu.
+
+### Les pages Actualités, Agenda et Activités
+
+**Pages Actualités, Agenda, Activités** : l'en-tête de chaque page (titre, image, texte d'introduction).
+La liste en dessous se remplit toute seule. Dans les textes, `**mot**` met en gras et `[texte](/adresse/)` crée un lien.
 
 ## 7. Réglages
 

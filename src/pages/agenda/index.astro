@@ -2,19 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import EventCard from '../../components/EventCard.astro';
 import { evenements } from '../../lib/contenu';
+import { texteEnrichi } from '../../lib/texte';
+// Textes et image de la page : /admin > Pages Actualités, Agenda, Activités
+import page from '../../data/page-agenda.json';
 
 const { aVenir, passes } = await evenements();
 const categories = [...new Set(aVenir.map((e) => e.data.categorie).filter(Boolean))] as string[];
 ---
 
-<Base titre="Agenda des rencontres" description="Réunions d'information, témoignages, groupes de parole et rencontres familiales organisés par EFA 75 à Paris." image="/images/agenda.webp">
+<Base titre={page.titre || 'Agenda des rencontres'} description={page.seo || undefined} image={page.image || undefined}>
   <div class="etroit">
     <header class="page-tete">
-      <p class="surtitre">Agenda</p>
-      <h1>Nos prochaines rencontres</h1>
+      {page.surtitre && <p class="surtitre">{page.surtitre}</p>}
+      <h1>{page.titre}</h1>
     </header>
-    <img src="/images/agenda.webp" alt="" class="bandeau" width="768" height="512" />
-    <p class="chapo">Réunions d'information pour les postulants, soirées témoignages, groupes de parole et moments festifs en famille : retrouvez tous les rendez-vous d'EFA 75.</p>
+    {page.image && <img src={page.image} alt="" class="bandeau" />}
+    {page.chapo && <p class="chapo" set:html={texteEnrichi(page.chapo)} />}
 
     {
       categories.length > 1 && (
@@ -28,11 +31,11 @@ const categories = [...new Set(aVenir.map((e) => e.data.categorie).filter(Boolea
     <div class="grille liste-a-venir">
       {aVenir.map((ev) => <div data-fin={ev.data.dateFin ?? ev.data.date} data-cat={ev.data.categorie ?? ''}><EventCard ev={ev} /></div>)}
     </div>
-    <p class="vide" hidden={aVenir.length > 0}>Aucune rencontre n'est programmée pour le moment : revenez bientôt !</p>
+    <p class="vide" hidden={aVenir.length > 0}>{page.messageVide || "Aucune rencontre n'est programmée pour le moment."}</p>
 
     <section class="section">
-      <h2>Rencontres passées</h2>
-      <p>Retrouvez les {passes.length} rencontres déjà organisées par l'association. <a href="/agenda/archives/">Consulter les archives →</a></p>
+      <h2>{page.titreArchives || 'Rencontres passées'}</h2>
+      <p>Retrouvez les {passes.length} rencontres déjà organisées par l'association. <a href="/agenda/archives/">{page.lienArchives || 'Consulter les archives →'}</a></p>
     </section>
   </div>
 </Base>

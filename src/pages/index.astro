@@ -6,90 +6,100 @@ import ActiviteCard from '../components/ActiviteCard.astro';
 import { actualites, activites } from '../lib/contenu';
 import { site } from '../site';
 
-const accueil = await getEntry('pages', 'accueil');
-const { Content } = accueil ? await render(accueil) : { Content: null };
-const actus = (await actualites()).slice(0, 3);
-const toutesActivites = await activites();
-const activitesAccueil = toutesActivites.slice(0, 4); // les premières selon l'ordre choisi dans /admin
+// Tous les textes et blocs de l'accueil viennent de src/content/accueil/accueil.md (/admin > Page d'accueil)
+const accueil = await getEntry('accueil', 'accueil');
+if (!accueil) throw new Error("Fichier src/content/accueil/accueil.md introuvable");
+const { Content } = await render(accueil);
+const { hero, presentation, activites: blocActivites, parcours, actualites: blocActus, appel, seo } = accueil.data;
+const actus = (await actualites()).slice(0, blocActus.nombre);
+const activitesAccueil = (await activites()).slice(0, blocActivites.nombre); // les premières selon l'ordre choisi dans /admin
 
-const parcours = [
-  { titre: 'Vous souhaitez adopter', texte: "Réunions d'information, témoignages de familles, préparation à la parentalité adoptive : nous vous accompagnons pendant toute la procédure.", lien: '/adoption/', cta: "S'informer" },
-  { titre: 'Vous êtes parents adoptifs', texte: "Groupes de parole, rencontres familiales, échanges avec d'autres familles : pour ne pas rester seuls face aux questions de la parentalité adoptive.", lien: '/activites/', cta: 'Découvrir nos activités' },
-  { titre: 'Vous êtes adopté·e', texte: "Témoignages, recherche des origines, ressources : l'association et la fédération EFA sont aussi un lieu d'écoute pour les personnes adoptées.", lien: '/liens-utiles/#les-associations-denfants-adoptés', cta: "Les associations d'adoptés" },
-];
+// L'aquarelle d'origine existe aussi en petite taille, pour les téléphones
+const AQUARELLE = '/images/famille-paris-aquarelle-1600.jpg';
+const heroImage = hero.image ?? AQUARELLE;
 ---
 
-<Base>
+<Base description={seo}>
   <section class="hero">
     <div class="conteneur hero-in">
       <div>
-        <h1>{site.nomComplet}</h1>
-        <p class="surtitre">Ensemble sur le chemin de l'adoption</p>
-        <p class="hero-texte">
-          Depuis plus de 70 ans, le mouvement EFA réunit des parents adoptifs, des personnes adoptées et des futurs parents. À Paris, nos bénévoles vous écoutent, vous informent et organisent des rencontres tout au long de l'année.
-        </p>
-        <div class="hero-actions">
-          <a class="bouton" href="/activites/">Nos prochaines activités</a>
-          <a class="bouton secondaire" href="/adherer/">Adhérer à EFA 75</a>
-        </div>
+        <h1>{hero.titre || site.nomComplet}</h1>
+        {hero.surtitre && <p class="surtitre">{hero.surtitre}</p>}
+        {hero.texte && <p class="hero-texte">{hero.texte}</p>}
+        {
+          hero.boutons.length > 0 && (
+            <div class="hero-actions">
+              {hero.boutons.map((b, i) => <a class:list={['bouton', { secondaire: i > 0 }]} href={b.lien}>{b.texte}</a>)}
+            </div>
+          )
+        }
       </div>
       <div class="hero-illu">
-        <!-- Photo d'en-tête de l'ancienne page d'accueil -->
-        <img
-          src="/images/famille-paris-aquarelle-1600.jpg"
-          srcset="/images/famille-paris-aquarelle-900.jpg 900w, /images/famille-paris-aquarelle-1600.jpg 1600w"
-          sizes="(max-width: 760px) 100vw, 40rem"
-          alt="Aquarelle : une famille, parents et enfants enlacés, regarde Paris et la tour Eiffel au bout d'un chemin jaune"
-          width="1600"
-          height="900"
-          fetchpriority="high"
-        />
+        {
+          heroImage === AQUARELLE ? (
+            <img
+              src={AQUARELLE}
+              srcset={`/images/famille-paris-aquarelle-900.jpg 900w, ${AQUARELLE} 1600w`}
+              sizes="(max-width: 760px) 100vw, 40rem"
+              alt={hero.imageAlt}
+              width="1600"
+              height="900"
+              fetchpriority="high"
+            />
+          ) : (
+            <img src={heroImage} alt={hero.imageAlt} fetchpriority="high" />
+          )
+        }
       </div>
     </div>
   </section>
 
   {
-    Content && (
+    presentation.afficher && (
       <section class="section section-presentation">
         <div class="conteneur">
           <div class="presentation">
             <div>
-              <p class="surtitre">Qui sommes-nous</p>
-              <h2>{accueil!.data.titre}</h2>
-              {accueil!.data.description && <p class="presentation-intro">{accueil!.data.description}</p>}
+              {presentation.surtitre && <p class="surtitre">{presentation.surtitre}</p>}
+              {presentation.titre && <h2>{presentation.titre}</h2>}
+              {presentation.description && <p class="presentation-intro">{presentation.description}</p>}
             </div>
             {
-              accueil!.data.chiffres.length > 0 && (
+              presentation.chiffres.length > 0 && (
                 <ul class="chiffres">
-                  {accueil!.data.chiffres.map((c) => (
+                  {presentation.chiffres.map((c) => (
                     <li><strong>{c.valeur}</strong><span>{c.libelle}</span></li>
                   ))}
                 </ul>
               )
             }
           </div>
-          <details class="lire-suite">
-            <summary>Lire la suite</summary>
-            <div class="prose">
-              <Content />
-              <p><a href="/association/">En savoir plus sur l'association →</a></p>
-            </div>
-          </details>
+          {
+            accueil.body?.trim() && (
+              <details class="lire-suite">
+                <summary>{presentation.boutonSuite || 'Lire la suite'}</summary>
+                <div class="prose">
+                  <Content />
+                  {presentation.lienSuite && <p><a href="/association/">{presentation.lienSuite}</a></p>}
+                </div>
+              </details>
+            )
+          }
         </div>
       </section>
     )
   }
 
   {
-    activitesAccueil.length > 0 && (
+    blocActivites.afficher && activitesAccueil.length > 0 && (
       <section class="section sable">
         <div class="conteneur">
           <div class="section-tete">
             <div>
-              <p class="surtitre">Activités</p>
-              <h2>Nos prochaines activités</h2>
+              {blocActivites.surtitre && <p class="surtitre">{blocActivites.surtitre}</p>}
+              {blocActivites.titre && <h2>{blocActivites.titre}</h2>}
             </div>
-            <a href="/activites/">Toutes nos activités →</a>
+            {blocActivites.lienTout && <a href="/activites/">{blocActivites.lienTout}</a>}
           </div>
           <div class="grille grille-activites">{activitesAccueil.map((a) => <ActiviteCard activite={a} />)}</div>
         </div>
@@ -97,53 +107,63 @@ const parcours = [
     )
   }
 
-  <section class="section">
-    <div class="conteneur">
-      <p class="surtitre">Pour qui ?</p>
-      <h2>EFA 75 vous accompagne</h2>
-      <div class="grille parcours">
-        {
-          parcours.map((p) => (
-            <article class="carte">
-              <div class="carte-corps">
-                <h3><a href={p.lien}>{p.titre}</a></h3>
-                <p>{p.texte}</p>
-                <span class="parcours-cta">{p.cta} →</span>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  {
+    parcours.afficher && parcours.cartes.length > 0 && (
+      <section class="section">
+        <div class="conteneur">
+          {parcours.surtitre && <p class="surtitre">{parcours.surtitre}</p>}
+          {parcours.titre && <h2>{parcours.titre}</h2>}
+          <div class="grille parcours">
+            {parcours.cartes.map((p) => (
+              <article class="carte">
+                <div class="carte-corps">
+                  <h3><a href={p.lien}>{p.titre}</a></h3>
+                  {p.texte && <p>{p.texte}</p>}
+                  {p.bouton && <span class="parcours-cta">{p.bouton} →</span>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
-  <section class="section sable">
-    <div class="conteneur">
-      <div class="section-tete">
-        <div>
-          <p class="surtitre">Actualités</p>
-          <h2>Les dernières nouvelles</h2>
+  {
+    blocActus.afficher && actus.length > 0 && (
+      <section class="section sable">
+        <div class="conteneur">
+          <div class="section-tete">
+            <div>
+              {blocActus.surtitre && <p class="surtitre">{blocActus.surtitre}</p>}
+              {blocActus.titre && <h2>{blocActus.titre}</h2>}
+            </div>
+            {blocActus.lienTout && <a href="/actualites/">{blocActus.lienTout}</a>}
+          </div>
+          <div class="grille">{actus.map((a) => <NewsCard article={a} />)}</div>
         </div>
-        <a href="/actualites/">Toutes les actualités →</a>
-      </div>
-      <div class="grille">{actus.map((a) => <NewsCard article={a} />)}</div>
-    </div>
-  </section>
+      </section>
+    )
+  }
 
-  <section class="section">
-    <div class="conteneur">
-      <div class="appel">
-        <div>
-          <h2>Rejoignez les familles d'EFA 75</h2>
-          <p>Votre adhésion vous donne accès à nos rencontres, à la ligne d'écoute nationale et renforce la voix des familles adoptives auprès des institutions.</p>
+  {
+    appel.afficher && (
+      <section class="section">
+        <div class="conteneur">
+          <div class="appel">
+            <div>
+              {appel.titre && <h2>{appel.titre}</h2>}
+              {appel.texte && <p>{appel.texte}</p>}
+            </div>
+            <div class="appel-actions">
+              <a class="bouton" href={site.lienAdhesion} target="_blank" rel="noopener">{appel.boutonAdhesion || 'Première adhésion'}</a>
+              <a class="bouton clair" href={site.lienReadhesion} target="_blank" rel="noopener">{appel.boutonReadhesion || 'Ré-adhésion'}</a>
+            </div>
+          </div>
         </div>
-        <div class="appel-actions">
-          <a class="bouton" href={site.lienAdhesion} target="_blank" rel="noopener">Première adhésion</a>
-          <a class="bouton clair" href={site.lienReadhesion} target="_blank" rel="noopener">Ré-adhésion</a>
-        </div>
-      </div>
-    </div>
-  </section>
+      </section>
+    )
+  }
 </Base>
 
 <style>

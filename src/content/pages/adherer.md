@@ -4,7 +4,7 @@ description: ''
 seo: "Adhérez à EFA 75 en ligne : rencontres, groupes de parole, revue Accueil et soutien d'un réseau de familles adoptives à Paris."
 sommaire: false
 chiffres: []
-image: /medias/2018/10/colored-pencils-374127_1280.jpg
+image: /medias/uploads/adherer.webp
 ancienneUrl: /adherer/
 ---
 

@@ -8,7 +8,7 @@ lieu: ''
 categorie: Activité
 inscription: aucune
 lienInscription: ''
-image: /medias/uploads/assemblée générale.webp
+image: /medias/uploads/assemblee-generale.webp
 activite: assemblée-générale-efa75
 ---
 
@@ -18,4 +18,4 @@ Nous élirons également les administrateurs.
 
 Cette Assemblée Générale sera suivie du témoignage d'Anthony Feneuil
 
-<img src="/medias/uploads/assembl%C3%A9e%20g%C3%A9n%C3%A9rale.webp" alt="" class="habillage habillage-droite habillage-petite" loading="lazy" />
+<img src="/medias/uploads/assemblee-generale.webp" alt="" class="habillage habillage-droite habillage-petite" loading="lazy" />

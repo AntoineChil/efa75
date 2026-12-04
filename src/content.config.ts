@@ -21,8 +21,6 @@ const pages = defineCollection({
     seo: optionnel(z.string()),
     // Affiche un sommaire latéral avec des liens vers les titres de la page
     sommaire: z.preprocess(sansVide, z.boolean().default(false)),
-    // Page d'accueil uniquement : chiffres clés affichés en tuiles
-    chiffres: z.preprocess(sansVide, z.array(z.object({ valeur: z.coerce.string(), libelle: z.string() })).default([])),
     ancienneUrl: optionnel(z.string()),
   }),
 });
@@ -87,4 +85,44 @@ const activites = defineCollection({
   }),
 });
 
-export const collections = { pages, activites, actualites, evenements };
+// Page d'accueil : tous les textes, images et blocs (modifiables dans /admin > Page d'accueil)
+const texte = z.preprocess(sansVide, z.string().default(''));
+const affiche = z.preprocess(sansVide, z.boolean().default(true));
+const nombre = (n: number) => z.preprocess(sansVide, z.coerce.number().int().min(0).default(n));
+const accueil = defineCollection({
+  loader: glob({ pattern: 'accueil.md', base: './src/content/accueil' }),
+  schema: z.object({
+    hero: z.object({
+      titre: texte,
+      surtitre: texte,
+      texte: texte,
+      image: optionnel(z.string()),
+      imageAlt: texte,
+      boutons: z.preprocess(sansVide, z.array(z.object({ texte: z.string(), lien: z.string() })).default([])),
+    }),
+    presentation: z.object({
+      afficher: affiche,
+      surtitre: texte,
+      titre: texte,
+      description: texte,
+      chiffres: z.preprocess(sansVide, z.array(z.object({ valeur: z.coerce.string(), libelle: z.string() })).default([])),
+      boutonSuite: texte,
+      lienSuite: texte,
+    }),
+    activites: z.object({ afficher: affiche, surtitre: texte, titre: texte, nombre: nombre(4), lienTout: texte }),
+    parcours: z.object({
+      afficher: affiche,
+      surtitre: texte,
+      titre: texte,
+      cartes: z.preprocess(
+        sansVide,
+        z.array(z.object({ titre: z.string(), texte: texte, lien: z.string(), bouton: texte })).default([]),
+      ),
+    }),
+    actualites: z.object({ afficher: affiche, surtitre: texte, titre: texte, nombre: nombre(3), lienTout: texte }),
+    appel: z.object({ afficher: affiche, titre: texte, texte: texte, boutonAdhesion: texte, boutonReadhesion: texte }),
+    seo: optionnel(z.string()),
+  }),
+});
+
+export const collections = { pages, activites, actualites, evenements, accueil };

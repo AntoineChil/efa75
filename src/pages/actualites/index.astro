@@ -4,24 +4,28 @@ import NewsCard from '../../components/NewsCard.astro';
 import { actualites } from '../../lib/contenu';
 import { articlesEfa, PAGE_EFA } from '../../lib/flux-efa';
 import { fmtDateCourte } from '../../site';
+import { texteEnrichi } from '../../lib/texte';
+// Textes et image de la page : /admin > Pages Actualités, Agenda, Activités
+import page from '../../data/page-actualites.json';
 
 const articles = await actualites();
-const federation = await articlesEfa(6);
+const fed = page.federation;
+const federation = fed.afficher && fed.nombre > 0 ? await articlesEfa(fed.nombre) : [];
 ---
 
-<Base titre="Actualités" description="Actualités de l'adoption et de l'association EFA 75." image="/images/actualites.webp">
+<Base titre={page.titre || 'Actualités'} description={page.seo || undefined} image={page.image || undefined}>
   <div class="conteneur">
     <div class="tete-centree">
     <header class="page-tete">
-      <p class="surtitre">Actualités</p>
-      <h1>Les nouvelles de l'adoption</h1>
+      {page.surtitre && <p class="surtitre">{page.surtitre}</p>}
+      <h1>{page.titre}</h1>
     </header>
-    <img src="/images/actualites.webp" alt="" class="bandeau" width="1600" height="900" />
-    <p class="chapo">Informations sur l'adoption en France et à l'international, vie de l'association et de la fédération EFA.</p>
+    {page.image && <img src={page.image} alt="" class="bandeau" />}
+    {page.chapo && <p class="chapo" set:html={texteEnrichi(page.chapo)} />}
     </div>
 
     <section class="bloc">
-      <h2>Les actualités d'EFA 75</h2>
+      {page.titreListe && <h2>{page.titreListe}</h2>}
       <div class="grille">{articles.map((art) => <NewsCard article={art} />)}</div>
     </section>
   </div>
@@ -30,9 +34,9 @@ const federation = await articlesEfa(6);
     federation.length > 0 && (
       <section class="federation" aria-labelledby="titre-federation">
         <div class="conteneur">
-          <p class="surtitre">Sur adoptionefa.org</p>
-          <h2 id="titre-federation">Les actualités de la fédération EFA</h2>
-          <p class="intro">Les dernières publications de la fédération nationale Enfance & Familles d'Adoption. Chaque article s'ouvre sur le site de la fédération.</p>
+          {fed.surtitre && <p class="surtitre">{fed.surtitre}</p>}
+          <h2 id="titre-federation">{fed.titre}</h2>
+          {fed.intro && <p class="intro" set:html={texteEnrichi(fed.intro)} />}
           <ul class="grille liste-efa">
             {federation.map((a) => (
               <li class="carte efa">
@@ -45,7 +49,7 @@ const federation = await articlesEfa(6);
               </li>
             ))}
           </ul>
-          <p class="tout"><a href={PAGE_EFA} target="_blank" rel="noopener">Toutes les actualités de la fédération →</a></p>
+          <p class="tout"><a href={PAGE_EFA} target="_blank" rel="noopener">{fed.lienTout || 'Toutes les actualités de la fédération →'}</a></p>
         </div>
       </section>
     )

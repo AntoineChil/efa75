@@ -1,0 +1,16 @@
+{
+  "surtitre": "Actualités",
+  "titre": "Les nouvelles de l'adoption",
+  "image": "/images/actualites.webp",
+  "chapo": "Informations sur l'adoption en France et à l'international, vie de l'association et de la fédération EFA.",
+  "seo": "Actualités de l'adoption et de l'association EFA 75.",
+  "titreListe": "Les actualités d'EFA 75",
+  "federation": {
+    "afficher": true,
+    "nombre": 6,
+    "surtitre": "Sur adoptionefa.org",
+    "titre": "Les actualités de la fédération EFA",
+    "intro": "Les dernières publications de la fédération nationale Enfance & Familles d'Adoption. Chaque article s'ouvre sur le site de la fédération.",
+    "lienTout": "Toutes les actualités de la fédération →"
+  }
+}

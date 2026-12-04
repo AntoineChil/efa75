@@ -2,7 +2,7 @@
 titre: 'Le 9 mars: Réunion de préparation à la parentalité adoptive'
 ordre: 3
 resume: Écouter de tout nouveaux parents raconter leur chemin vers l'adoption, échanger entre postulants et avec l'équipe EFA 75.
-image: /medias/uploads/Parentailité adoptive au parc.webp
+image: /medias/uploads/parentalite-adoptive-au-parc.webp
 ---
 
 Les réunions de témoignage à destination des postulants sont l'occasion pour les candidats à l'adoption **d'écouter le vécu de tout nouveaux parents** sur le chemin de l'adoption. Il partageront avec vous, leurs doutes, leurs espoirs, leurs coups de blues et leur joie lorsque le coup de fil magique est arrivé.

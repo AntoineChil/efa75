@@ -2,18 +2,23 @@
 import Base from '../../layouts/Base.astro';
 import ActiviteCard from '../../components/ActiviteCard.astro';
 import { activites } from '../../lib/contenu';
+import { texteEnrichi } from '../../lib/texte';
+// Textes et image de la page : /admin > Pages Actualités, Agenda, Activités
+import page from '../../data/page-activites.json';
 
 const liste = await activites();
 ---
 
-<Base titre="Nos activités" description="Réunions de témoignages, groupes de parole, formations et rencontres proposés par EFA 75.">
+<Base titre={page.titre || 'Nos activités'} description={page.seo || undefined} image={page.image || undefined}>
   <div class="conteneur">
     <div class="tete-centree">
     <header class="page-tete">
-      <p class="surtitre">Activités</p>
-      <h1>Nos activités</h1>
-      <p class="chapo">Tout au long de l'année, EFA 75 accompagne les candidats à l'adoption, les parents adoptifs et les personnes adoptées. Les dates précises de chaque rencontre sont dans l'<a href="/agenda/">agenda</a>.</p>
+      {page.surtitre && <p class="surtitre">{page.surtitre}</p>}
+      <h1>{page.titre}</h1>
+      {!page.image && page.chapo && <p class="chapo" set:html={texteEnrichi(page.chapo)} />}
     </header>
+    {page.image && <img src={page.image} alt="" class="bandeau" />}
+    {page.image && page.chapo && <p class="chapo" set:html={texteEnrichi(page.chapo)} />}
     </div>
 
     <div class="activites">{liste.map((a) => <ActiviteCard activite={a} niveau="h2" />)}</div>

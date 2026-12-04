@@ -175,7 +175,7 @@ collections:
   - name: pages
     label: Pages du site
     label_singular: page
-    description: Les pages fixes du site (association, adoption, bibliographie…). « accueil » est le texte de présentation de la page d'accueil.
+    description: "Les pages fixes du site (association, adoption, bibliographie…). La page d'accueil et les pages Actualités, Agenda et Activités se modifient dans leurs propres rubriques."
     folder: src/content/pages
     create: false
     delete: false
@@ -184,20 +184,159 @@ collections:
     identifier_field: titre
     fields:
       - { name: titre, label: Titre, widget: string }
-      - { name: description, label: "Chapô / description courte (page accueil : texte d'introduction de « Qui sommes-nous »)", widget: text, required: false }
+      - { name: description, label: "Chapô / description courte", widget: text, required: false }
       - { name: seo, label: "Description pour Google (150 caractères environ, non affichée sur la page)", widget: text, required: false }
       - { name: sommaire, label: Afficher un sommaire sur le côté (liens vers les titres), widget: boolean, default: false, required: false }
-      - name: chiffres
-        label: Chiffres clés (page accueil uniquement)
-        label_singular: chiffre
-        widget: list
-        required: false
-        summary: '{{fields.valeur}} – {{fields.libelle}}'
-        fields:
-          - { name: valeur, label: 'Chiffre (ex. 1953)', widget: string }
-          - { name: libelle, label: 'Libellé (ex. création du mouvement EFA)', widget: string }
       - { name: image, label: "Image d'en-tête (affichée sous le titre)", widget: image, required: false }
       - { name: body, label: Contenu, widget: markdown }
+
+  # ---------------------------------------------------------------- Page d'accueil
+  - name: accueil
+    label: Page d'accueil
+    description: "Tous les textes, images et blocs de la page d'accueil, de haut en bas. Les cartes « Activités » et « Actualités » se remplissent toutes seules à partir des rubriques du même nom."
+    files:
+      - name: accueil
+        label: Page d'accueil
+        file: src/content/accueil/accueil.md
+        format: frontmatter
+        fields:
+          - name: hero
+            label: "1. Haut de page (titre, texte, boutons, image)"
+            widget: object
+            collapsed: false
+            fields:
+              - { name: titre, label: Grand titre, widget: string, required: false, hint: "Vide = nom complet de l'association (Réglages)" }
+              - { name: surtitre, label: Phrase sous le titre, widget: string, required: false }
+              - { name: texte, label: Texte de présentation, widget: text, required: false }
+              - name: boutons
+                label: Boutons
+                label_singular: bouton
+                widget: list
+                required: false
+                hint: Le premier bouton est en couleur, les suivants en blanc.
+                summary: '{{fields.texte}} → {{fields.lien}}'
+                fields:
+                  - { name: texte, label: Texte du bouton, widget: string }
+                  - { name: lien, label: "Lien (ex. /adherer/ ou https://…)", widget: string }
+              - { name: image, label: Image (à droite), widget: image, required: false }
+              - { name: imageAlt, label: "Description de l'image (pour les personnes malvoyantes)", widget: string, required: false }
+          - name: presentation
+            label: "2. Qui sommes-nous (présentation et chiffres clés)"
+            widget: object
+            fields:
+              - { name: afficher, label: Afficher ce bloc, widget: boolean, default: true }
+              - { name: surtitre, label: Petit titre au-dessus, widget: string, required: false }
+              - { name: titre, label: Titre, widget: string, required: false }
+              - { name: description, label: "Texte d'introduction", widget: text, required: false }
+              - name: chiffres
+                label: Chiffres clés
+                label_singular: chiffre
+                widget: list
+                required: false
+                summary: '{{fields.valeur}} – {{fields.libelle}}'
+                fields:
+                  - { name: valeur, label: 'Chiffre (ex. 1953)', widget: string }
+                  - { name: libelle, label: 'Libellé (ex. création du mouvement EFA)', widget: string }
+              - { name: boutonSuite, label: "Texte du bouton qui déplie la suite", widget: string, required: false }
+              - { name: lienSuite, label: "Texte du lien vers la page « Qui sommes-nous » (en bas de la suite)", widget: string, required: false }
+          - { name: body, label: "2 bis. Suite du texte « Qui sommes-nous » (affichée en cliquant sur « Lire la suite »)", widget: markdown, required: false }
+          - name: activites
+            label: "3. Bloc Activités"
+            widget: object
+            fields:
+              - { name: afficher, label: Afficher ce bloc, widget: boolean, default: true }
+              - { name: surtitre, label: Petit titre au-dessus, widget: string, required: false }
+              - { name: titre, label: Titre, widget: string, required: false }
+              - { name: nombre, label: "Nombre d'activités affichées (les premières selon leur ordre)", widget: number, value_type: int, min: 1, max: 12, default: 4 }
+              - { name: lienTout, label: Texte du lien vers toutes les activités, widget: string, required: false }
+          - name: parcours
+            label: "4. Bloc « Pour qui ? » (cartes)"
+            widget: object
+            fields:
+              - { name: afficher, label: Afficher ce bloc, widget: boolean, default: true }
+              - { name: surtitre, label: Petit titre au-dessus, widget: string, required: false }
+              - { name: titre, label: Titre, widget: string, required: false }
+              - name: cartes
+                label: Cartes
+                label_singular: carte
+                widget: list
+                summary: '{{fields.titre}}'
+                fields:
+                  - { name: titre, label: Titre de la carte, widget: string }
+                  - { name: texte, label: Texte, widget: text, required: false }
+                  - { name: lien, label: "Lien (ex. /adoption/)", widget: string }
+                  - { name: bouton, label: Texte du lien en bas de la carte, widget: string, required: false }
+          - name: actualites
+            label: "5. Bloc Actualités"
+            widget: object
+            fields:
+              - { name: afficher, label: Afficher ce bloc, widget: boolean, default: true }
+              - { name: surtitre, label: Petit titre au-dessus, widget: string, required: false }
+              - { name: titre, label: Titre, widget: string, required: false }
+              - { name: nombre, label: "Nombre d'actualités affichées (les plus récentes)", widget: number, value_type: int, min: 1, max: 12, default: 3 }
+              - { name: lienTout, label: Texte du lien vers toutes les actualités, widget: string, required: false }
+          - name: appel
+            label: "6. Encadré jaune « Adhérer »"
+            widget: object
+            hint: Les liens HelloAsso des boutons se modifient dans Réglages > Coordonnées et liens.
+            fields:
+              - { name: afficher, label: Afficher ce bloc, widget: boolean, default: true }
+              - { name: titre, label: Titre, widget: string, required: false }
+              - { name: texte, label: Texte, widget: text, required: false }
+              - { name: boutonAdhesion, label: Texte du bouton « Première adhésion », widget: string, required: false }
+              - { name: boutonReadhesion, label: Texte du bouton « Ré-adhésion », widget: string, required: false }
+          - { name: seo, label: "Description pour Google (150 caractères environ, non affichée sur la page)", widget: text, required: false }
+
+  # ---------------------------------------------------------------- Pages de listes
+  - name: pagesListes
+    label: Pages Actualités, Agenda, Activités
+    description: "L'en-tête de ces pages (titre, image, texte d'introduction). La liste en dessous se remplit toute seule. Dans les textes, **mot** met en gras et [texte](/adresse/) crée un lien."
+    editor: { preview: false }
+    files:
+      - name: actualites
+        label: Page Actualités
+        file: src/data/page-actualites.json
+        format: json
+        fields:
+          - { name: surtitre, label: Petit titre au-dessus, widget: string, required: false }
+          - { name: titre, label: Titre, widget: string }
+          - { name: image, label: Image d'en-tête, widget: image, required: false }
+          - { name: chapo, label: "Texte d'introduction", widget: text, required: false }
+          - { name: titreListe, label: Titre de la liste des actualités d'EFA 75, widget: string, required: false }
+          - name: federation
+            label: Bloc « Actualités de la fédération » (bas de page)
+            widget: object
+            fields:
+              - { name: afficher, label: Afficher ce bloc, widget: boolean, default: true }
+              - { name: nombre, label: Nombre d'articles de la fédération, widget: number, value_type: int, min: 1, max: 12, default: 6 }
+              - { name: surtitre, label: Petit titre au-dessus, widget: string, required: false }
+              - { name: titre, label: Titre, widget: string }
+              - { name: intro, label: Texte d'introduction, widget: text, required: false }
+              - { name: lienTout, label: Texte du lien vers le site de la fédération, widget: string, required: false }
+          - { name: seo, label: "Description pour Google (non affichée sur la page)", widget: text, required: false }
+      - name: agenda
+        label: Page Agenda
+        file: src/data/page-agenda.json
+        format: json
+        fields:
+          - { name: surtitre, label: Petit titre au-dessus, widget: string, required: false }
+          - { name: titre, label: Titre, widget: string }
+          - { name: image, label: Image d'en-tête, widget: image, required: false }
+          - { name: chapo, label: "Texte d'introduction", widget: text, required: false }
+          - { name: messageVide, label: Message quand aucune rencontre n'est prévue, widget: string, required: false }
+          - { name: titreArchives, label: Titre du bloc des rencontres passées, widget: string, required: false }
+          - { name: lienArchives, label: Texte du lien vers les archives, widget: string, required: false }
+          - { name: seo, label: "Description pour Google (non affichée sur la page)", widget: text, required: false }
+      - name: activites
+        label: Page Activités
+        file: src/data/page-activites.json
+        format: json
+        fields:
+          - { name: surtitre, label: Petit titre au-dessus, widget: string, required: false }
+          - { name: titre, label: Titre, widget: string }
+          - { name: image, label: Image d'en-tête (facultative), widget: image, required: false }
+          - { name: chapo, label: "Texte d'introduction", widget: text, required: false }
+          - { name: seo, label: "Description pour Google (non affichée sur la page)", widget: text, required: false }
 
   # ---------------------------------------------------------------- Réglages
   - name: reglages

@@ -8,7 +8,7 @@ lieu: ''
 categorie: Activité
 inscription: aucune
 lienInscription: ''
-image: /medias/uploads/Parentailité adoptive au parc.webp
+image: /medias/uploads/parentalite-adoptive-au-parc.webp
 activite: ''
 ---
 

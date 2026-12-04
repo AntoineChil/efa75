@@ -2,7 +2,7 @@
 titre: "Les groupes de parole : c'est le moment de vous inscrire"
 ordre: 0
 resume: Des groupes de 12 parents animés par des psychologues, pour les postulants et pour les parents, du petit enfant au jeune adulte.
-image: /medias/uploads/groupe de parole.webp
+image: /medias/uploads/groupe-de-parole.webp
 dates: []
 ---
 

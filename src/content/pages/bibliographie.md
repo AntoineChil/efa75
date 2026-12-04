@@ -22,7 +22,7 @@ Vous trouverez dans cette revue des témoignages d’adoptés et d’adoptants, 
 
 #### Dernier numéro N°220, octobre 2026
 
-<img src="/medias/uploads/220_couv_accueil--730x1030%20v2.webp" alt="" class="habillage habillage-gauche habillage-petite" loading="lazy" />
+<img src="/medias/uploads/couverture-accueil-220.webp" alt="" class="habillage habillage-gauche habillage-petite" loading="lazy" />
 
 **Retrouvailles.** 
 
