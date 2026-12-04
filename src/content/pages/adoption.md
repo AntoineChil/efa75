@@ -4,11 +4,10 @@ description: ''
 seo: "S'informer sur l'adoption à Paris : agrément, démarches, adoption nationale et internationale, OAA. EFA 75 accompagne les candidats à l'adoption."
 sommaire: false
 chiffres: []
-image: ''
+image: /medias/uploads/l'adoption.webp
 ancienneUrl: /page-d-exemple/
 ---
 
-<img src="/medias/2018/10/Mains-adoption2.png" alt="" class="alignnone" width="792" height="401" loading="lazy">
 
 Adopter un enfant est un parcours magnifique, mais le chemin jusqu'à l'enfant qui vous attend peut être long, complexe, semé d'embuches et l'attente peut être douloureuse.
 
