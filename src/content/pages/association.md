@@ -3,11 +3,10 @@ titre: Qui sommes-nous ?
 description: ''
 seo: "EFA 75, association parisienne d'Enfance & Familles d'Adoption : nos objectifs, qui peut nous rejoindre et nos activités pour les familles adoptives."
 sommaire: false
-chiffres: []
 image: /medias/uploads/qui-sommes-nous.webp
 ancienneUrl: /a-votre-service/
+chiffres: []
 ---
-
 
 **Enfance & Familles d’Adoption (EFA)** est une fédération de 88 associations départementales, regroupant près de 6 000 familles adoptives et adoptés majeurs. Les objectifs de l’association sont de préparer et guider les candidats à l’adoption, de soutenir les adoptants dans leur parentalité et les adoptés dans leurs interrogations, de proposer des formations aux professionnels, et de fournir des informations sur l’adoption. EFA ne confie pas d’enfants à l’adoption.
 En plus de soixante ans d’action au service de l’enfance délaissée, EFA est devenue le plus grand mouvement de l’adoption en France. Environ 200 000 enfants, adoptés ici et ailleurs, ont vu leurs parents rejoindre la Fédération, qui regroupe des parents adoptifs et leurs enfants, des adoptés majeurs, des postulants à l’adoption. EFA est un mouvement apolitique, non confessionnel, indépendant des pouvoirs publics comme des organismes autorisés pour l’adoption (OAA) et de tout organisme quel qu’il soit. Des informations complètes sur [le site](https://www.adoptionefa.org/) de la fédération.
@@ -45,7 +44,7 @@ Au sein d’EFA 75, pour **accompagner les candidats à l'adoption et les famill
 
 -   **EFA 75 est une association indépendante**.
 -   EFA 75 entretient des **liens étroits et réguliers** avec les services de la Direction de l’Action Sociale, de l’Enfance et de la Santé (**Bureau des Droits et des projets de vie des Enfants**) ainsi que la **Direction Départementale de la Cohésion Sociale (tuteur des pupilles de l’Etat)**.
--   EFA 75 est représenté à chacun des **trois Conseils de Familles des pupilles** de l’Etat de Paris ainsi qu'à la **Commission d’Agrément de Paris**.
+-   EFA 75 est représentée à chacun des **trois Conseils de Familles des pupilles** de l’Etat de Paris ainsi qu'à la **Commission d’Agrément de Paris**.
 -   EFA 75 est affiliée à l’**Union Départementale des associations familiales de Paris** (Udaf de Paris).
 
 #### EFA75 a signé le contrat d'engagement républicain des associations.
