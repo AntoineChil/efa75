@@ -9,9 +9,9 @@ chiffres:
   - valeur: '88'
     libelle: Associations départementales
   - valeur: '200'
-    libelle: familles adhérentes à Paris
+    libelle: Familles adhérentes à Paris
   - valeur: '50'
-    libelle: 'activités : 7 groupes de paroles 5 fois par an, 5 conférences, 5 réunions postulants, 3 rencontres festives.'
+    libelle: 'Activités : 7 groupes de paroles 5 fois par an, 5 conférences, 5 réunions postulants, 3 rencontres festives.'
 image: ''
 ancienneUrl: /
 ---
