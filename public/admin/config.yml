@@ -291,7 +291,6 @@ collections:
   - name: pagesListes
     label: Pages Actualités, Agenda, Activités
     description: "L'en-tête de ces pages (titre, image, texte d'introduction). La liste en dessous se remplit toute seule. Dans les textes, **mot** met en gras et [texte](/adresse/) crée un lien."
-    editor: { preview: false }
     files:
       - name: actualites
         label: Page Actualités
