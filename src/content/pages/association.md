@@ -4,11 +4,10 @@ description: ''
 seo: "EFA 75, association parisienne d'Enfance & Familles d'Adoption : nos objectifs, qui peut nous rejoindre et nos activités pour les familles adoptives."
 sommaire: false
 chiffres: []
-image: ''
+image: /medias/uploads/quisommes nous.webp
 ancienneUrl: /a-votre-service/
 ---
 
-<img src="/medias/2018/10/Qui-sommes-nous-2.png" alt="" class="alignnone" width="763" height="367" loading="lazy">
 
 **Enfance & Familles d’Adoption (EFA)** est une fédération de 88 associations départementales, regroupant près de 6 000 familles adoptives et adoptés majeurs. Les objectifs de l’association sont de préparer et guider les candidats à l’adoption, de soutenir les adoptants dans leur parentalité et les adoptés dans leurs interrogations, de proposer des formations aux professionnels, et de fournir des informations sur l’adoption. EFA ne confie pas d’enfants à l’adoption.
 En plus de soixante ans d’action au service de l’enfance délaissée, EFA est devenue le plus grand mouvement de l’adoption en France. Environ 200 000 enfants, adoptés ici et ailleurs, ont vu leurs parents rejoindre la Fédération, qui regroupe des parents adoptifs et leurs enfants, des adoptés majeurs, des postulants à l’adoption. EFA est un mouvement apolitique, non confessionnel, indépendant des pouvoirs publics comme des organismes autorisés pour l’adoption (OAA) et de tout organisme quel qu’il soit. Des informations complètes sur [le site](https://www.adoptionefa.org/) de la fédération.
