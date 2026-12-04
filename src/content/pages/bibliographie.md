@@ -4,11 +4,10 @@ description: ''
 seo: Livres, revue Accueil et publications EFA sélectionnés par EFA 75 pour accompagner postulants, parents adoptifs et enfants adoptés.
 sommaire: false
 chiffres: []
-image: ''
+image: /medias/uploads/bibliographie.webp
 ancienneUrl: /bibliographie/
 ---
 
-<img src="/medias/2018/10/etagere-murale-livre-enfant-tag-re-enfant-50-mod-les-de-rangements-pour-la-rentr-e-archzine-fr-etagere-murale-enfant-jouet-livres-etagere.jpg" alt="" class="alignnone" width="700" height="340" loading="lazy">
 
 ## Nos lectures favorites
 
